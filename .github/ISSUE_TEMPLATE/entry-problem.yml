@@ -1,0 +1,18 @@
+name: Problem with an entry
+description: A broken link, a wrong hash, or wrong details for a firmware.
+labels: [entry]
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Entry id
+      description: The `id` field in catalog.json.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: What you expected, and what you found. Add links.
+    validations:
+      required: true
