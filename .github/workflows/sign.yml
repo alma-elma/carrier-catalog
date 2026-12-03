@@ -1,0 +1,90 @@
+name: sign and publish
+
+# After a merge to main: sign catalog.json and publish it with its
+# signature to GitHub Pages. Both files come from the same commit and go up
+# in one deployment, so the published signature always matches the
+# published catalog.json.
+on:
+  push:
+    branches: [main]
+    paths:
+      - catalog.json
+      - keys/**
+      - scripts/**
+      - .github/workflows/sign.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  sign:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # The environment holds CATALOG_SIGNING_KEY and needs a reviewer's approval.
+    environment: catalog-signing
+    permissions:
+      contents: read
+      pages: read # read the published URL
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check catalog.json
+        run: scripts/verify --offline
+      - name: Refuse to publish an older or changed-but-same-sequence catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          site=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url 2>/dev/null || true)
+          if [ -z "$site" ]; then
+            echo "GitHub Pages is not set up yet: nothing published to compare with"
+            exit 0
+          fi
+          code=$(curl -sS -o "$RUNNER_TEMP/published.json" -w '%{http_code}' "${site%/}/catalog.json")
+          case $code in
+            200) scripts/verify --offline --previous "$RUNNER_TEMP/published.json" ;;
+            404) echo "No catalog.json published yet" ;;
+            *) echo "error: HTTP $code for ${site%/}/catalog.json" >&2; exit 1 ;;
+          esac
+      - name: Sign
+        env:
+          CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+        run: |
+          set -eu
+          if [ -z "$CATALOG_SIGNING_KEY" ]; then
+            echo "error: the CATALOG_SIGNING_KEY secret is not set in the catalog-signing environment" >&2
+            exit 1
+          fi
+          umask 077
+          key="$RUNNER_TEMP/catalog-signing-key.pem"
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$CATALOG_SIGNING_KEY" > "$key"
+          mkdir site
+          cp catalog.json site/catalog.json
+          cp LICENSE-DATA site/LICENSE-DATA.txt
+          cp schema/catalog.schema.json site/catalog.schema.json
+          scripts/sign "$key" keys/catalog-signing.pub.pem site/catalog.json
+          cmp catalog.json site/catalog.json
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  deploy:
+    needs: sign
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,0 +1,32 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Sign catalog.json with an Ed25519 private key. Writes a detached raw
+# 64-byte signature to catalog.json.sig. It checks the new signature with the
+# public key first, and keeps the old file if the check fails.
+#
+# Usage: scripts/sign PRIVATE_KEY_PEM PUBLIC_KEY_PEM [CATALOG]
+# Needs OpenSSL 3 or later. Set OPENSSL to use another binary.
+set -eu
+
+if [ "$#" -lt 2 ] || [ "$#" -gt 3 ]; then
+  echo "usage: $0 PRIVATE_KEY_PEM PUBLIC_KEY_PEM [CATALOG]" >&2
+  exit 2
+fi
+key=$1
+pub=$2
+catalog=${3:-catalog.json}
+openssl=${OPENSSL:-openssl}
+dir=$(dirname "$0")
+
+"$dir/check-openssl"
+if [ ! -s "$catalog" ]; then
+  echo "error: $catalog is missing or empty" >&2
+  exit 1
+fi
+
+tmp="$catalog.sig.tmp"
+trap 'rm -f "$tmp"' EXIT
+"$openssl" pkeyutl -sign -rawin -inkey "$key" -in "$catalog" -out "$tmp"
+# Check before replacing, so a wrong key never leaves a bad signature.
+"$dir/check-signature" "$pub" "$catalog" "$tmp"
+mv "$tmp" "$catalog.sig"

@@ -1,0 +1,9 @@
+# Never commit firmware files or private keys.
+*.fwsc
+*.bin
+*.pem
+!keys/*.pub.pem
+# The signature is published to GitHub Pages, not committed.
+catalog.json.sig
+__pycache__/
+*.pyc

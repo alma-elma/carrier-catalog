@@ -1,0 +1,291 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Build catalog.json from The Firmware Hub's catalog.json.
+
+Reads the hub's list once, applies the rules in docs/schema.md, downloads
+each new or changed file from its maker's GitHub release and checks it.
+Writes catalog.json only when the content changes, with sequence + 1.
+
+Usage: scripts/sync [--hub-file PATH | --save-hub PATH] [--catalog PATH] [--summary PATH]
+
+The hub asks readers to fetch catalog.json at most once a day. Run this
+from the daily workflow only. --save-hub keeps a copy of what it read.
+--hub-file reads a saved copy instead, so a failed run can run again.
+
+GITHUB_TOKEN or GH_TOKEN, when set, is used for GitHub API calls. Without
+it the API allows 60 calls an hour, too few for a first run.
+"""
+
+import argparse
+import concurrent.futures
+import datetime
+import json
+import os
+import sys
+import urllib.parse
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalog_lib as L  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CHANGES = ("Only FM-1 entries; some are left out or listed as a link only (see exclusions.json "
+           "and docs/schema.md); download URLs and flash layouts added; three entries not from "
+           "the hub; different field names and format.")
+
+
+def source_block():
+    return {
+        "url": L.HUB_URL,
+        "home": L.HUB_HOME,
+        "attribution": L.HUB_ATTRIBUTION,
+        "licence": "CC-BY-4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "changes": CHANGES,
+    }
+
+
+def classify(fw, excluded):
+    """('excluded' | 'link' | 'download', reason) for a hub entry."""
+    if fw["id"] in excluded:
+        return "excluded", "in exclusions.json"
+    if fw.get("devices") != ["m-vave-fm-1"]:
+        return "skip", f"devices {fw.get('devices')}"
+    if fw.get("linkOnly"):
+        return "link", "the hub lists it as a link only"
+    m = L.RELEASE_TAG_URL.match(fw.get("release") or "")
+    if not m or not fw.get("tag"):
+        return "link", "not a GitHub release"
+    if fw.get("lic") is None:
+        return "link", "no licence"
+    if fw["lic"] not in L.DOWNLOAD_LICENCES:
+        return "link", f"licence {fw['lic']!r}"
+    return "download", None
+
+
+def base_entry(fw):
+    if fw.get("chip") not in ("new", "old", "any"):
+        raise L.CatalogError(f"{fw['id']}: unknown chip {fw.get('chip')!r}")
+    return {
+        "id": fw["id"],
+        "name": fw["name"],
+        "maker": fw["author"],
+        "home": fw["source"],
+        "model": L.MODEL,
+        # A few hub entries have an empty version. Store null, "not stated".
+        "version": fw["version"] or None,
+        "date": fw["date"],
+        "beta": fw["beta"],
+        "identity": fw["product"],
+        "layout": None,
+        "chip": fw["chip"],
+        "base": list(fw["base"]),
+        "licence": fw["lic"],
+    }
+
+
+def resolve_asset(fw, token):
+    """(URL, note) for the hub entry's release asset. note is None, or says
+    that the repository has a new name."""
+    owner, repo, _ = L.RELEASE_TAG_URL.match(fw["release"]).groups()
+    by_id = bool(fw.get("asset"))
+    if by_id:
+        asset_id = fw["asset"].split()[0]
+        if not asset_id.isdigit():
+            raise L.CatalogError(f"{fw['id']}: bad asset {fw['asset']!r}")
+        a = L.github_api(f"/repos/{owner}/{repo}/releases/assets/{asset_id}", token)
+    else:
+        tag = urllib.parse.quote(fw["tag"], safe="")
+        rel = L.github_api(f"/repos/{owner}/{repo}/releases/tags/{tag}", token)
+        found = [a for a in rel.get("assets", []) if a["name"].endswith(".fwsc") and a["size"] == fw["size"]]
+        if len(found) != 1:
+            raise L.CatalogError(f"{fw['id']}: {len(found)} .fwsc assets of size {fw['size']} in release {fw['tag']}")
+        a = found[0]
+    url = a["browser_download_url"]
+    m = L.RELEASE_ASSET_URL.match(url)
+    if not m:
+        raise L.CatalogError(f"{fw['id']}: asset URL {url} is not a GitHub release asset")
+    note = None
+    # GitHub names are not case-sensitive.
+    if (m.group(1).lower(), m.group(2).lower()) != (owner.lower(), repo.lower()):
+        # The API follows a renamed repository. Accept that only when the
+        # asset was found by the hub's own asset ID.
+        if not by_id:
+            raise L.CatalogError(f"{fw['id']}: asset URL {url} is not in {owner}/{repo}'s releases")
+        note = f"{owner}/{repo} is now {m.group(1)}/{m.group(2)}"
+    if a["size"] != fw["size"]:
+        raise L.CatalogError(f"{fw['id']}: asset size {a['size']} != hub size {fw['size']}")
+    return url, note
+
+
+def fetch_and_check(entry_id, url, sha, size, identity):
+    """The layout of the package at url, after every check passes."""
+    data = L.http_get(url)
+    if len(data) != size:
+        raise L.CatalogError(f"{entry_id}: size {len(data)} != {size} ({url})")
+    got = L.sha256(data)
+    if got != sha:
+        raise L.CatalogError(f"{entry_id}: sha256 {got} != {sha} ({url})")
+    ident, layout = L.check_package(data)
+    if ident != identity:
+        raise L.CatalogError(f"{entry_id}: package identity {ident!r} != {identity!r}")
+    if L.identity_model(ident) != L.MODEL:
+        raise L.CatalogError(f"{entry_id}: package model {L.identity_model(ident)!r} is not {L.MODEL}")
+    return layout
+
+
+def unchanged(prev, fw):
+    """The previous download entry, if the hub's file is the same one."""
+    if not prev or "download" not in prev:
+        return None
+    d = prev["download"]
+    if (prev["version"], prev["identity"], d["sha256"], d["size"]) == (fw["version"] or None, fw["product"], fw["sha256"], fw["size"]):
+        return prev
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--hub-file", help="read a saved copy of the hub's catalog.json")
+    ap.add_argument("--save-hub", help="save the hub's catalog.json here, to run again without a second read")
+    ap.add_argument("--catalog", default=os.path.join(ROOT, "catalog.json"))
+    ap.add_argument("--exclusions", default=os.path.join(ROOT, "exclusions.json"))
+    ap.add_argument("--pinned", default=os.path.join(ROOT, "pinned.json"))
+    ap.add_argument("--summary", help="write a Markdown summary here")
+    ap.add_argument("--jobs", type=int, default=8)
+    args = ap.parse_args()
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+
+    if args.hub_file:
+        hub = L.load_json(args.hub_file)
+    else:
+        # One try only: the hub allows one read a day.
+        raw = L.http_get(L.HUB_URL, limit=32 * 1024 * 1024, tries=1)
+        if args.save_hub:
+            with open(args.save_hub, "wb") as f:
+                f.write(raw)
+        hub = json.loads(raw)
+    if hub.get("license", {}).get("license") != "CC-BY-4.0":
+        raise L.CatalogError(f"the hub's licence is now {hub.get('license')!r}: check its terms before syncing")
+
+    excluded = L.exclusion_ids(L.load_json(args.exclusions))
+    pinned = L.load_json(args.pinned)["entries"]
+    prev_catalog = L.load_json(args.catalog) if os.path.exists(args.catalog) else None
+    prev = {e["id"]: e for e in (prev_catalog or {}).get("entries", [])}
+
+    entries, counts, notes, errors, work = {}, {"download": 0, "link": 0, "excluded": 0, "skip": 0}, [], [], []
+    for fw in hub["firmwares"]:
+        kind, reason = classify(fw, excluded)
+        counts[kind] += 1
+        if kind in ("excluded", "skip"):
+            notes.append(f"{kind}: {fw['id']} ({reason})")
+            continue
+        try:
+            e = base_entry(fw)
+        except L.CatalogError as x:
+            errors.append(str(x))
+            continue
+        if kind == "link":
+            e["link"] = fw.get("release") or fw["source"]
+            entries[fw["id"]] = e
+            continue
+        same = unchanged(prev.get(fw["id"]), fw)
+        if same:
+            e["layout"] = same["layout"]
+            e["download"] = same["download"]
+            entries[fw["id"]] = e
+        else:
+            work.append((fw, e))
+
+    for p in pinned:
+        e = {k: v for k, v in p.items() if k != "why"}
+        if e["id"] in entries or e["id"] in excluded:
+            errors.append(f"pinned id {e['id']} clashes with a hub entry or an exclusion")
+            continue
+        old = prev.get(e["id"])
+        if "download" in e and old != e:
+            work.append((None, e))
+        else:
+            entries[e["id"]] = e
+        counts["download" if "download" in e else "link"] += 1
+
+    def run(item):
+        fw, e = item
+        if fw is not None:
+            url, note = resolve_asset(fw, token)
+            if note:
+                notes.append(f"renamed: {e['id']}: {note}")
+            e["download"] = {"url": url, "sha256": fw["sha256"], "size": fw["size"]}
+        d = e["download"]
+        layout = fetch_and_check(e["id"], d["url"], d["sha256"], d["size"], e["identity"])
+        if fw is None:
+            if layout != e["layout"]:
+                raise L.CatalogError(f"{e['id']}: package layout {layout} != pinned {e['layout']}")
+        elif layout is None:
+            raise L.CatalogError(f"{e['id']}: the package's flash layout is neither 015 nor 016; add it to exclusions.json")
+        else:
+            e["layout"] = layout
+        return e
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        futures = {pool.submit(run, item): item[1]["id"] for item in work}
+        for f in concurrent.futures.as_completed(futures):
+            try:
+                e = f.result()
+                entries[e["id"]] = e
+                notes.append(f"checked: {e['id']} ({e['download']['url']})")
+            except Exception as x:  # noqa: BLE001 - report every failure, then stop
+                errors.append(f"{futures[f]}: {x}")
+
+    if errors:
+        for x in sorted(errors):
+            print(f"error: {x}", file=sys.stderr)
+        print(f"sync failed with {len(errors)} errors; catalog.json not written", file=sys.stderr)
+        return 1
+
+    now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    catalog = {
+        "schema": L.SCHEMA_VERSION,
+        "sequence": 1,
+        "generated": now,
+        "source": source_block(),
+        "entries": [entries[k] for k in sorted(entries)],
+    }
+    problems = L.validate(catalog)
+    if problems:
+        for x in problems:
+            print(f"error: {x}", file=sys.stderr)
+        return 1
+
+    changed = prev_catalog is None or L.content(prev_catalog) != L.content(catalog)
+    if prev_catalog is not None:
+        catalog["sequence"] = prev_catalog["sequence"] + (1 if changed else 0)
+        if not changed:
+            catalog["generated"] = prev_catalog["generated"]
+    if changed:
+        with open(args.catalog, "w", encoding="utf-8") as f:
+            f.write(L.dumps(catalog))
+
+    ids_before, ids_after = set(prev), set(entries)
+    lines = [
+        f"Hub list updated: {hub.get('updated')}",
+        f"Entries: {sum(1 for e in catalog['entries'] if 'download' in e)} downloadable, "
+        f"{sum(1 for e in catalog['entries'] if 'link' in e)} link only, {counts['excluded']} excluded"
+        + (f", {counts['skip']} not FM-1" if counts["skip"] else ""),
+        f"Added: {', '.join(sorted(ids_after - ids_before)) or 'none'}",
+        f"Removed (dropped from the hub's list): {', '.join(sorted(ids_before - ids_after)) or 'none'}",
+        f"Files downloaded and checked: {len(work)}",
+        f"catalog.json: {'changed, sequence ' + str(catalog['sequence']) if changed else 'unchanged'}",
+    ] + [n[0].upper() + n[1:] for n in sorted(notes) if n.startswith("renamed:")]
+    print("\n".join(lines))
+    if args.summary:
+        with open(args.summary, "w", encoding="utf-8") as f:
+            f.write("\n".join(f"- {x}" for x in lines) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except L.CatalogError as x:
+        print(f"error: {x}", file=sys.stderr)
+        sys.exit(1)

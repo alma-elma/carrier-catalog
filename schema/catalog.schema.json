@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alma-elma.github.io/carrier-catalog/catalog.schema.json",
+  "title": "Carrier firmware catalog",
+  "description": "See docs/schema.md. scripts/verify enforces the same rules, and a few more: entries sorted by id, unique ids.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "sequence", "generated", "source", "entries"],
+  "properties": {
+    "schema": { "const": 1 },
+    "sequence": { "type": "integer", "minimum": 1 },
+    "generated": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "home", "attribution", "licence", "licenceUrl", "changes"],
+      "properties": {
+        "url": { "const": "https://thefirmwarehub.com/catalog.json" },
+        "home": { "const": "https://thefirmwarehub.com" },
+        "attribution": { "const": "Firmware list: The Firmware Hub – thefirmwarehub.com" },
+        "licence": { "const": "CC-BY-4.0" },
+        "licenceUrl": { "const": "https://creativecommons.org/licenses/by/4.0/" },
+        "changes": { "type": "string", "minLength": 1 }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "allOf": [{ "$ref": "#/$defs/common" }],
+        "oneOf": [{ "$ref": "#/$defs/download" }, { "$ref": "#/$defs/link" }],
+        "unevaluatedProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "https": { "type": "string", "pattern": "^https://\\S+$" },
+    "common": {
+      "type": "object",
+      "required": ["id", "name", "maker", "home", "model", "version", "date", "beta", "identity", "layout", "chip", "base", "licence"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "maker": { "type": "string", "minLength": 1 },
+        "home": { "$ref": "#/$defs/https" },
+        "model": { "const": "FM-1" },
+        "version": { "type": ["string", "null"], "minLength": 1 },
+        "date": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "beta": { "type": "boolean" },
+        "identity": { "type": "string", "pattern": "^FM-1_[^_]+$" },
+        "layout": { "enum": ["015", "016", null] },
+        "chip": { "enum": ["new", "old", "any", null] },
+        "base": { "type": "array", "items": { "type": "string" } },
+        "licence": { "type": ["string", "null"], "minLength": 1 }
+      }
+    },
+    "download": {
+      "required": ["download"],
+      "not": { "required": ["link"] },
+      "properties": {
+        "layout": { "enum": ["015", "016"] },
+        "chip": { "enum": ["new", "old", "any"] },
+        "licence": {
+          "enum": ["GPL-2.0", "GPL-2.0-only", "GPL-2.0-or-later", "GPL-3.0", "GPL-3.0-only", "GPL-3.0-or-later", "MPL-2.0", "MIT", "Apache-2.0"]
+        },
+        "download": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["url", "sha256", "size"],
+          "properties": {
+            "url": {
+              "type": "string",
+              "pattern": "^(https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/releases/download/[^?#]+|https://raw\\.githubusercontent\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/[0-9a-f]{40}/[^?#]+)$"
+            },
+            "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            "size": { "type": "integer", "minimum": 1, "maximum": 4194304 }
+          }
+        }
+      }
+    },
+    "link": {
+      "required": ["link"],
+      "not": { "required": ["download"] },
+      "properties": {
+        "link": { "$ref": "#/$defs/https" }
+      }
+    }
+  }
+}

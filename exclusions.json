@@ -1,0 +1,35 @@
+{
+  "about": "Hub entries that scripts/sync keeps out of catalog.json. Each has a reason. Remove an entry here to let the sync add it again.",
+  "entries": [
+    {
+      "id": "clatter",
+      "added": "2026-12-03",
+      "reason": "FM1 Open based. Its flash layout (VM 0x73000, BTIF 0x7B000) is not one Carrier knows, and Carrier's FlashAnalysis reports it as stock. Add it back when Carrier detects this layout."
+    },
+    {
+      "id": "dx747",
+      "added": "2026-12-03",
+      "reason": "FM1 Open based. Its flash layout (VM 0x73000, BTIF 0x7B000) is not one Carrier knows, and Carrier's FlashAnalysis reports it as stock. Add it back when Carrier detects this layout."
+    },
+    {
+      "id": "fm1sf2",
+      "added": "2026-12-03",
+      "reason": "FM1 Open based. Its flash layout (VM 0x73000, BTIF 0x7B000) is not one Carrier knows, and Carrier's FlashAnalysis reports it as stock. Add it back when Carrier detects this layout."
+    },
+    {
+      "id": "visceratape",
+      "added": "2026-12-03",
+      "reason": "FM1 Open based. Its flash layout (VM 0x73000, BTIF 0x7B000) is not one Carrier knows, and Carrier's FlashAnalysis reports it as stock. Add it back when Carrier detects this layout."
+    },
+    {
+      "id": "arpattack",
+      "added": "2026-12-03",
+      "reason": "FM1 Open based. Its flash layout (VM 0x73000, BTIF 0x7B000) is not one Carrier knows, and Carrier's FlashAnalysis reports it as stock. Add it back when Carrier detects this layout."
+    },
+    {
+      "id": "fm2000",
+      "added": "2026-12-03",
+      "reason": "FM1 Open based. Its flash layout (VM 0x73000, BTIF 0x7B000) is not one Carrier knows, and Carrier's FlashAnalysis reports it as stock. Add it back when Carrier detects this layout."
+    }
+  ]
+}
