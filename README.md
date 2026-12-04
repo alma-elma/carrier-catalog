@@ -11,7 +11,8 @@ trademarks of their owners.
 
 - `catalog.json`: the list that Carrier downloads. Each entry names a
   firmware, its maker and its project page. A downloadable entry also has
-  the URL of the maker's release file, its SHA-256 and its size.
+  the URL of the maker's release file, its SHA-256 and its size. Betas and
+  firmware with an unusual flash layout are not in the list.
 - `exclusions.json`: entries that the sync keeps out, with the reason.
 - `pinned.json`: entries that do not come from the hub.
 - `scripts/`: the sync, the verify and the signing scripts.

@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "sequence": 1,
-  "generated": "2026-12-03T22:04:59Z",
+  "sequence": 2,
+  "generated": "2026-12-04T04:42:02Z",
   "source": {
     "url": "https://thefirmwarehub.com/catalog.json",
     "home": "https://thefirmwarehub.com",
     "attribution": "Firmware list: The Firmware Hub – thefirmwarehub.com",
     "licence": "CC-BY-4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "changes": "Only FM-1 entries; some are left out or listed as a link only (see exclusions.json and docs/schema.md); download URLs and flash layouts added; three entries not from the hub; different field names and format."
+    "changes": "Only FM-1 entries; betas left out; some others are left out or listed as a link only (see exclusions.json and docs/schema.md); download URLs and flash layouts added; three entries not from the hub; different field names and format."
   },
   "entries": [
     {
@@ -32,26 +32,6 @@
       }
     },
     {
-      "id": "a22",
-      "name": "A22",
-      "maker": "A22",
-      "home": "https://github.com/abektes/a22/tree/v0.9.0",
-      "model": "FM-1",
-      "version": "0.9.0",
-      "date": "2026-12-03",
-      "beta": true,
-      "identity": "FM-1_4122000900",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MIT",
-      "download": {
-        "url": "https://github.com/abektes/a22/releases/download/v0.9.0/a22-0.9.0.fwsc",
-        "sha256": "95871971998e14f94df157fe8c746806a017604e6e68390e646e8cf676b0faaa",
-        "size": 616816
-      }
-    },
-    {
       "id": "abyss",
       "name": "ABYSS",
       "maker": "Tentacle",
@@ -72,26 +52,6 @@
       }
     },
     {
-      "id": "adrift",
-      "name": "Adrift",
-      "maker": "Romain Guy",
-      "home": "https://github.com/romainguy/adrift/tree/v0.4.0",
-      "model": "FM-1",
-      "version": "0.4.0",
-      "date": "2026-11-15",
-      "beta": true,
-      "identity": "FM-1_462000400",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/romainguy/adrift/releases/download/v0.4.0/adrift-0.4.0.fwsc",
-        "sha256": "6135ebfb1a2dd33ca5f4a142571378dc9c084b0e7bc67c5d81685566fe2a7360",
-        "size": 614938
-      }
-    },
-    {
       "id": "afterimages",
       "name": "After Images",
       "maker": "TheGrizard",
@@ -109,28 +69,6 @@
         "url": "https://github.com/TheGrizard/After-Images/releases/download/v3.10/after-images-3.10.fwsc",
         "sha256": "af829814a7ff06533ee9c69a998273257f9470652abeb5fefdee57d45baf8332",
         "size": 616059
-      }
-    },
-    {
-      "id": "agtdeck",
-      "name": "AGTDECK",
-      "maker": "Kevin Elliott",
-      "home": "https://github.com/kevinelliott/fm-1-agent-deck/tree/v0.6.3",
-      "model": "FM-1",
-      "version": "0.6.3",
-      "date": "2026-11-13",
-      "beta": true,
-      "identity": "FM-1_24356",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "dinghy"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/kevinelliott/fm-1-agent-deck/releases/download/v0.6.3/agentdeck-0.6.3.fwsc",
-        "sha256": "015036f7858ace3e294504faa06f6b49a5029db57a00991a02fc0765fee40ef4",
-        "size": 612222
       }
     },
     {
@@ -196,28 +134,6 @@
       }
     },
     {
-      "id": "altr",
-      "name": "ALTR",
-      "maker": "Trenton Durham",
-      "home": "https://github.com/tdurham442/altr/tree/v0.1",
-      "model": "FM-1",
-      "version": "0.1",
-      "date": "2026-12-02",
-      "beta": true,
-      "identity": "FM-1_411",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "dinghy"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/tdurham442/altr/releases/download/v0.1/altr-0.1.fwsc",
-        "sha256": "078c3cd2638cd4dc58681a2b03ed96ee248a10840b2c178e4029164c4c9c7fd4",
-        "size": 612276
-      }
-    },
-    {
       "id": "amb",
       "name": "AMB-1",
       "maker": "Charles Vestal",
@@ -235,26 +151,6 @@
         "url": "https://github.com/charlesvestal/fm1-amb/releases/download/v1.3.3/amb-1.3.3.fwsc",
         "sha256": "e914a867ca9a817830cfb364d375ec5870a0edb68b542570840e8a327fe022c9",
         "size": 616816
-      }
-    },
-    {
-      "id": "ambpond",
-      "name": "amb-pond",
-      "maker": "superxor",
-      "home": "https://github.com/superxor/amb-pond/tree/v0.1.2",
-      "model": "FM-1",
-      "version": "0.1.2",
-      "date": "2026-11-17",
-      "beta": true,
-      "identity": "FM-1_8008",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/superxor/amb-pond/releases/download/v0.1.2/pond-0.1.2.fwsc",
-        "sha256": "fb994f2903b7a26d0fff27fb7261c71654f3cc7a1812b7e040f155bd99bbffdc",
-        "size": 616003
       }
     },
     {
@@ -446,28 +342,6 @@
       }
     },
     {
-      "id": "astra",
-      "name": "Astra",
-      "maker": "Michael Perry",
-      "home": "https://github.com/MichaelAPerry/ASTRA-FM-1/tree/v0.1",
-      "model": "FM-1",
-      "version": "0.1",
-      "date": "2026-11-13",
-      "beta": true,
-      "identity": "FM-1_44000100",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "dinghy"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/MichaelAPerry/ASTRA-FM-1/releases/download/v0.1/astra-0.1.fwsc",
-        "sha256": "13ac51b0051d66f30a17670511d5477eeff9dcfa80ef6ab9f97126cd10004613",
-        "size": 612218
-      }
-    },
-    {
       "id": "atek303",
       "name": "ATEK303",
       "maker": "Animatek",
@@ -507,46 +381,6 @@
         "url": "https://github.com/LIkst4/skiff-atlatl/releases/download/V1.2.5/skiff-atlatl-v1.2.5.fwsc",
         "sha256": "8dad80fa607534900fa197105ba67a5da8ade7eeeb463f74ac33f87708343695",
         "size": 610433
-      }
-    },
-    {
-      "id": "atlatltheatltuner",
-      "name": "Atl-Atl: The Atltuner",
-      "maker": "Jason Scheirer",
-      "home": "https://github.com/jasonbot/atl-atl/tree/v0.8",
-      "model": "FM-1",
-      "version": "0.8",
-      "date": "2026-11-15",
-      "beta": true,
-      "identity": "FM-1_922",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/jasonbot/atl-atl/releases/download/v0.8/atlatl-0.8.fwsc",
-        "sha256": "bdc5e981a4416736929df3601faac325fa9d75d2c1315150714daa7f5b82b633",
-        "size": 610152
-      }
-    },
-    {
-      "id": "audiorouter",
-      "name": "FM1 Audio Router",
-      "maker": "MAX RAVE",
-      "home": "https://github.com/maxravedj/fm1-audio-router/tree/v0.6.2",
-      "model": "FM-1",
-      "version": "0.6.2",
-      "date": "2026-11-24",
-      "beta": true,
-      "identity": "FM-1_731000602",
-      "layout": "015",
-      "chip": "old",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/maxravedj/fm1-audio-router/releases/download/v0.6.2/fm1-audio-router-v0.6.2.fwsc",
-        "sha256": "6ee44fec2a72b08bcb072597921b03c0bf4a682f70837e7d199f2313280d3907",
-        "size": 613178
       }
     },
     {
@@ -607,88 +441,6 @@
         "url": "https://github.com/SikkenWorks/B1-Drawbar-Organ/releases/download/V5.9/SikkenWorks-B1-V5.9.fwsc",
         "sha256": "a7634e1b1764b037dc9609da4e0803f261e31d8bbaa2fcf8ab9663a28b7ce492",
         "size": 610086
-      }
-    },
-    {
-      "id": "b3organ",
-      "name": "B3 ORGAN",
-      "maker": "R-Jeb",
-      "home": "https://github.com/R-Jeb/setBfree-fm1/tree/v0.7.4",
-      "model": "FM-1",
-      "version": "0.7.4",
-      "date": "2026-12-03",
-      "beta": true,
-      "identity": "FM-1_953",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "dinghy"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/R-Jeb/setBfree-fm1/releases/download/v0.7.4/b3organ-0.7.4.fwsc",
-        "sha256": "7ca84975c64d13ddd18f4103f9748fedfd17a82c7dee664b7a2dd686df182dba",
-        "size": 621059
-      }
-    },
-    {
-      "id": "ba55",
-      "name": "BA-55",
-      "maker": "swtdr34mz",
-      "home": "https://github.com/swtdr34mz-afk/BA-55/tree/v0.3.0",
-      "model": "FM-1",
-      "version": "0.3.0",
-      "date": "2026-11-26",
-      "beta": true,
-      "identity": "FM-1_592000300",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/swtdr34mz-afk/BA-55/releases/download/v0.3.0/ba55-0.3.0.fwsc",
-        "sha256": "d9bba970879aaf5e4145366c25cf6b6f22ce1bed5834ef4f5f81d8d0124b7c90",
-        "size": 616231
-      }
-    },
-    {
-      "id": "baile",
-      "name": "BAILE",
-      "maker": "saulofilho",
-      "home": "https://github.com/saulofilho/baile-fm1/tree/v0.4",
-      "model": "FM-1",
-      "version": "0.4",
-      "date": "2026-12-03",
-      "beta": true,
-      "identity": "FM-1_808130",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/saulofilho/baile-fm1/releases/download/v0.4/baile-0.4.fwsc",
-        "sha256": "de29cf1d2b405d3d5082ae796abd56a5d3e5a37c4a6d327b17f1a96e1712f28f",
-        "size": 610280
-      }
-    },
-    {
-      "id": "basssomething2",
-      "name": "Bass Something 2",
-      "maker": "John Brown",
-      "home": "https://github.com/imijes/bass-something-2/tree/v0.9.5",
-      "model": "FM-1",
-      "version": "0.9.5",
-      "date": "2026-11-30",
-      "beta": true,
-      "identity": "FM-1_69000905",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/imijes/bass-something-2/releases/download/v0.9.5/bass-something-2-0.9.5.fwsc",
-        "sha256": "d9f0c471fd9367461c15f5b5d791ea2ab41521417754674b5d3533e541b9802d",
-        "size": 616816
       }
     },
     {
@@ -790,66 +542,6 @@
       }
     },
     {
-      "id": "beiwagen",
-      "name": "Beiwagen",
-      "maker": "Kabelmaier",
-      "home": "https://github.com/DPangerl/beiwagen/tree/v0.2",
-      "model": "FM-1",
-      "version": "0.2",
-      "date": "2026-11-16",
-      "beta": true,
-      "identity": "FM-1_1492302",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/DPangerl/beiwagen/releases/download/v0.2/beiwagen-0.2.fwsc",
-        "sha256": "38b23c864ce29936af0c679317f22d3d83c10bd7e42e10479899e14867245e1a",
-        "size": 617531
-      }
-    },
-    {
-      "id": "berlinan",
-      "name": "Berlinan",
-      "maker": "Jiří Píša",
-      "home": "https://github.com/jiripisa/fm1-berlinan/tree/v0.5.1",
-      "model": "FM-1",
-      "version": "0.5.1",
-      "date": "2026-10-27",
-      "beta": true,
-      "identity": "FM-1_23000501",
-      "layout": "015",
-      "chip": "old",
-      "base": [],
-      "licence": "GPL-2.0-or-later",
-      "download": {
-        "url": "https://github.com/jiripisa/fm1-berlinan/releases/download/v0.5.1/berlinan-0.5.1.fwsc",
-        "sha256": "660b2a0059ec1d002d59dd1fb1ff86f93510a6468ddd385073db22d59cf478d1",
-        "size": 610108
-      }
-    },
-    {
-      "id": "bgirlfm1",
-      "name": "bgirl-fm1",
-      "maker": "Doug Smith (dougbtv)",
-      "home": "https://github.com/track-forge/bgirl-fm1/tree/v0.0.2",
-      "model": "FM-1",
-      "version": "0.0.2",
-      "date": "2026-11-24",
-      "beta": true,
-      "identity": "FM-1_247101",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/track-forge/bgirl-fm1/releases/download/v0.0.2/bgirl-fm1-v0.0.2.fwsc",
-        "sha256": "358dbfb8d71bd7055bf30773863fdb5dc9dad6e21a9440bd3d7270d29b2b0739",
-        "size": 610286
-      }
-    },
-    {
       "id": "bigorna",
       "name": "Bigorna",
       "maker": "Nuno Zimas",
@@ -910,48 +602,6 @@
       }
     },
     {
-      "id": "bocjuhn",
-      "name": "bocjuhn",
-      "maker": "ryuji kanagawa",
-      "home": "https://github.com/IanP06/bocjuhn/tree/v1.0.0-rc10",
-      "model": "FM-1",
-      "version": "1.0.0-rc10",
-      "date": "2026-11-11",
-      "beta": true,
-      "identity": "FM-1_197100",
-      "layout": "015",
-      "chip": "old",
-      "base": [
-        "tonitor"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/IanP06/bocjuhn/releases/download/v1.0.0-rc10/bocjuhn-1.0-rc10.fwsc",
-        "sha256": "91ef02e0e0f7868c94e2a781449e512fb34070309565533d7ccaeec413e0c09d",
-        "size": 609992
-      }
-    },
-    {
-      "id": "bodhifm1",
-      "name": "BODHI FM-1",
-      "maker": "Amin Astaneh",
-      "home": "https://github.com/aastaneh/bodhi/tree/v0.4",
-      "model": "FM-1",
-      "version": "0.4",
-      "date": "2026-12-02",
-      "beta": true,
-      "identity": "FM-1_1081000400",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/aastaneh/bodhi/releases/download/v0.4/bodhi-0.4.fwsc",
-        "sha256": "be6c64519d5b257d6f7cc3fb20ae0b78ded0b8ece9b2c02a3ffc5ebd83a80592",
-        "size": 616816
-      }
-    },
-    {
       "id": "bonbloop",
       "name": "bon bloop",
       "maker": "henribon",
@@ -991,66 +641,6 @@
         "url": "https://github.com/Josh-McFarlin/boopbox/releases/download/v1.9.10/boopbox-1.9.10.fwsc",
         "sha256": "f59455dfe8b9199cbfe2e0a6438e149a865d3b45d1b7ec385818f3534adff271",
         "size": 610283
-      }
-    },
-    {
-      "id": "bourdon",
-      "name": "BOURDON",
-      "maker": "Kevin Sint",
-      "home": "https://github.com/kevinsint/bourdon/tree/v0.40",
-      "model": "FM-1",
-      "version": "0.40",
-      "date": "2026-12-02",
-      "beta": true,
-      "identity": "FM-1_2090040",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/kevinsint/bourdon/releases/download/v0.40/sint_fm1_bourdon.fwsc",
-        "sha256": "0a77a075727ee0dcf6573ad95acc0778020242ed73af32fa74c0e094ab5a4c09",
-        "size": 616003
-      }
-    },
-    {
-      "id": "brussels",
-      "name": "BRUSSELS",
-      "maker": "Piknik Elektronik",
-      "home": "https://github.com/fadyOne/brussels-fm1/tree/v0.9.2",
-      "model": "FM-1",
-      "version": "0.9.2",
-      "date": "2026-11-24",
-      "beta": true,
-      "identity": "FM-1_1000",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/fadyOne/brussels-fm1/releases/download/v0.9.2/felucca-brussels-0.9.2.fwsc",
-        "sha256": "b39af5847ddeb097e4fcbe46ab9f7e6335dc6c49da00a599b32f90fb31c70c03",
-        "size": 610117
-      }
-    },
-    {
-      "id": "bubba",
-      "name": "Bubba Machine",
-      "maker": "Erbubar23",
-      "home": "https://github.com/Erbubar23/bubba-machine/tree/v0.10.0-beta",
-      "model": "FM-1",
-      "version": "0.10.0-beta",
-      "date": "2026-10-25",
-      "beta": true,
-      "identity": "FM-1_003",
-      "layout": "015",
-      "chip": "any",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/Erbubar23/bubba-machine/releases/download/v0.10.0-beta/bubba-machine-0.10.0-beta.fwsc",
-        "sha256": "e1f444059553b7a8e9ea6b916fed0ea3c7d5404a6e913a130f11b9d3d9624e7d",
-        "size": 699956
       }
     },
     {
@@ -1140,22 +730,6 @@
       }
     },
     {
-      "id": "carnac",
-      "name": "Carnac OS",
-      "maker": "OrbVorgis",
-      "home": "https://github.com/OwenKirby/carnac-os/tree/main",
-      "model": "FM-1",
-      "version": "0.9.6",
-      "date": "2026-10-29",
-      "beta": true,
-      "identity": "FM-1_900",
-      "layout": null,
-      "chip": "old",
-      "base": [],
-      "licence": "GPL-3.0",
-      "link": "https://owenkirby.github.io/carnac-os/"
-    },
-    {
       "id": "castletunia",
       "name": "Castletunia",
       "maker": "Brian Provost",
@@ -1233,46 +807,6 @@
         "url": "https://github.com/profikid/fm1-break-choppah/releases/download/v1.6/choppah-1.6.fwsc",
         "sha256": "3cf26852f444832ae81d5231cee3c31c5579a4cd8227ffc8148e9c9e82dfd128",
         "size": 616015
-      }
-    },
-    {
-      "id": "choralroot",
-      "name": "ChoralRoot",
-      "maker": "Quixotic7",
-      "home": "https://github.com/Quixotic7/ChoralRootFM1/tree/v0.46",
-      "model": "FM-1",
-      "version": "0.46",
-      "date": "2026-11-24",
-      "beta": true,
-      "identity": "FM-1_920",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/Quixotic7/ChoralRootFM1/releases/download/v0.46/choralroot-0.46.fwsc",
-        "sha256": "8f1501b681a26c3985bf9188239023065c80807b731a22c27c22f9549c51f288",
-        "size": 676628
-      }
-    },
-    {
-      "id": "chord",
-      "name": "fm1-chord",
-      "maker": "math0ne",
-      "home": "https://github.com/math0ne/fm1-chord/tree/v0.3",
-      "model": "FM-1",
-      "version": "0.3",
-      "date": "2026-10-09",
-      "beta": true,
-      "identity": "FM-1_903",
-      "layout": "015",
-      "chip": "old",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/math0ne/fm1-chord/releases/download/v0.3/fm1-chord-0.3.fwsc",
-        "sha256": "e2d06d0bfd4cd93bb0913494496a526775cb4661a3f2973818c4dd696807d145",
-        "size": 609851
       }
     },
     {
@@ -1360,46 +894,6 @@
       }
     },
     {
-      "id": "coastline",
-      "name": "Coastline",
-      "maker": "Roger Klaveness",
-      "home": "https://github.com/rogerkl/coastline/tree/v0.1.3",
-      "model": "FM-1",
-      "version": "0.1.3",
-      "date": "2026-12-03",
-      "beta": true,
-      "identity": "FM-1_40000103",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/rogerkl/coastline/releases/download/v0.1.3/coastline-0.1.3.fwsc",
-        "sha256": "0df635545fc22fcb076ad98f82d65c2e180ea77d02f01f7742567b52945f5c23",
-        "size": 616816
-      }
-    },
-    {
-      "id": "collapse",
-      "name": "COLLAPSE",
-      "maker": "swtdr34mz",
-      "home": "https://github.com/swtdr34mz-afk/COLLAPSE/tree/v0.5.0",
-      "model": "FM-1",
-      "version": "0.5.0",
-      "date": "2026-11-26",
-      "beta": true,
-      "identity": "FM-1_579000500",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/swtdr34mz-afk/COLLAPSE/releases/download/v0.5.0/collapse-0.5.0.fwsc",
-        "sha256": "25fb42a131fe2dbc82c66f21fda8b032512c07d237078a9ab626735d1e68a00c",
-        "size": 616059
-      }
-    },
-    {
       "id": "conductor",
       "name": "CONDUCTOR",
       "maker": "MammothCheese",
@@ -1444,26 +938,6 @@
       }
     },
     {
-      "id": "coralflower",
-      "name": "CoralFlower",
-      "maker": "FicusFicusov",
-      "home": "https://github.com/FicusFicusov/CoralFlower/tree/v0.7.1",
-      "model": "FM-1",
-      "version": "0.7.1",
-      "date": "2026-11-10",
-      "beta": true,
-      "identity": "FM-1_930",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/FicusFicusov/CoralFlower/releases/download/v0.7.1/coralflower-0.7.1.fwsc",
-        "sha256": "d87d6327e0f98000cfa740bab70487728de85d3d64fd96c3a65dfd6bbdf71bbd",
-        "size": 610313
-      }
-    },
-    {
       "id": "cord",
       "name": "CORD",
       "maker": "Chase DeAnda",
@@ -1481,28 +955,6 @@
         "url": "https://github.com/chasedeanda/cord-fm1/releases/download/v1.0.3/cord-1.0.3.fwsc",
         "sha256": "249d4d1802725b245bad395156360c0c8c42d261c89c83b98eee8d2f6a2a8643",
         "size": 610401
-      }
-    },
-    {
-      "id": "cozyfm1games",
-      "name": "cozy-fm1-games",
-      "maker": "Gas (gaskb)",
-      "home": "https://github.com/gaskb/cozy-fm1-games/tree/v0.8.2",
-      "model": "FM-1",
-      "version": "0.8.2",
-      "date": "2026-11-27",
-      "beta": true,
-      "identity": "FM-1_02700802",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "dinghy"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/gaskb/cozy-fm1-games/releases/download/v0.8.2/cozy-fm1-games-0.8.2.fwsc",
-        "sha256": "c2b394fc3ef0e1835572acd2cc7bb4ee4280fc205f7473362e4dca44cabda74f",
-        "size": 612223
       }
     },
     {
@@ -1586,28 +1038,6 @@
       }
     },
     {
-      "id": "cursedos",
-      "name": "cursed os",
-      "maker": "cursedsound",
-      "home": "https://github.com/cursedsound-music/CS_FM1/tree/v0.20.0",
-      "model": "FM-1",
-      "version": "0.20.0",
-      "date": "2026-11-20",
-      "beta": true,
-      "identity": "FM-1_420",
-      "layout": "015",
-      "chip": "any",
-      "base": [
-        "jiant"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/cursedsound-music/CS_FM1/releases/download/v0.20.0/cursed-os-0.20.0.fwsc",
-        "sha256": "38e713f21689e498fd834129d845e2faf6b06a091c0a5041e3d3a8f27d9b792e",
-        "size": 658964
-      }
-    },
-    {
       "id": "cutador",
       "name": "Cut-A-Dor",
       "maker": "Kid Bunka",
@@ -1625,26 +1055,6 @@
         "url": "https://github.com/kidbee85-beep/cut-a-dor-release/releases/download/v1.2.1/Cut-A-Dor-1.2.1-Sensei-FM1.fwsc",
         "sha256": "5d4be92061cc5bf1396d3ff599ac3a1ef9ec1261afe003b74e32f4298307f614",
         "size": 609696
-      }
-    },
-    {
-      "id": "dabke",
-      "name": "DABKE",
-      "maker": "STUDIOMORPHIK",
-      "home": "https://github.com/wissamsader/dabke/tree/v0.40-beta",
-      "model": "FM-1",
-      "version": "0.40-beta",
-      "date": "2026-12-03",
-      "beta": true,
-      "identity": "FM-1_65004000",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/wissamsader/dabke/releases/download/v0.40-beta/dabke-0.40.fwsc",
-        "sha256": "5364dc53a109ed3d7bc1cf54d75c3f465b4825ba8e022014afb8449942c7aa5a",
-        "size": 614938
       }
     },
     {
@@ -1706,28 +1116,6 @@
       "link": "https://delirioux.github.io/daurade/"
     },
     {
-      "id": "dayvx",
-      "name": "DAYV-X",
-      "maker": "Repoman",
-      "home": "https://github.com/halfman73/dayv-x/tree/v0.1.1",
-      "model": "FM-1",
-      "version": "0.1.1",
-      "date": "2026-11-12",
-      "beta": true,
-      "identity": "FM-1_938000101",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "felucca"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/halfman73/dayv-x/releases/download/v0.1.1/dayv-x-0.1.1.fwsc",
-        "sha256": "f58ad342162d812c9846dce3cd6cb8df7ec9ac7f52cf848488bac5fa6d913df0",
-        "size": 610286
-      }
-    },
-    {
       "id": "deepfield",
       "name": "DEEP FIELD",
       "maker": "Kyle McCann",
@@ -1768,46 +1156,6 @@
       }
     },
     {
-      "id": "demake",
-      "name": "Demake",
-      "maker": "Sequencist",
-      "home": "https://github.com/InigoHernandez/demake-synth/tree/v0.4.25",
-      "model": "FM-1",
-      "version": "0.4.25",
-      "date": "2026-11-15",
-      "beta": true,
-      "identity": "FM-1_969",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/InigoHernandez/demake-synth/releases/download/v0.4.25/demake-0.4.25.fwsc",
-        "sha256": "426b322abb001271eab63787463884395c73641be35830f6f3ac630bf0b3bd48",
-        "size": 610582
-      }
-    },
-    {
-      "id": "desertisland",
-      "name": "Desert Island",
-      "maker": "Kyle Gillis",
-      "home": "https://github.com/kgillis1992/desert-island/tree/v1.0-beta1",
-      "model": "FM-1",
-      "version": "1.0-beta1",
-      "date": "2026-11-30",
-      "beta": true,
-      "identity": "FM-1_967",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/kgillis1992/desert-island/releases/download/v1.0-beta1/desert-island-1.0-beta1.fwsc",
-        "sha256": "9148de67b377012fd873e5f1d2e5dd31f985daf095f174216b7982863d4cb617",
-        "size": 659880
-      }
-    },
-    {
       "id": "dfdacidengine",
       "name": "DFD ACID ENGINE",
       "maker": "Polaris Sound Lab",
@@ -1825,48 +1173,6 @@
         "url": "https://github.com/drophlex/DFD-ACID-ENGINE/releases/download/v1.8.2-da2-r14/DFD-ACID-ENGINE-FM1-1.8.2-da2.fwsc",
         "sha256": "64bac5edfb1bdaa340d68b588f9d21d16033ec571f09e1d167bb58cb65ec9027",
         "size": 613607
-      }
-    },
-    {
-      "id": "dg5",
-      "name": "DØG-5",
-      "maker": "ZIGGY (DØGS)",
-      "home": "https://github.com/vincentzsk-prod/dog5/tree/v0.5.1",
-      "model": "FM-1",
-      "version": "0.5.1",
-      "date": "2026-11-23",
-      "beta": true,
-      "identity": "FM-1_54460051",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "dinghy"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/vincentzsk-prod/dog5/releases/download/v0.5.1/dog5.fwsc",
-        "sha256": "6ffb7d421f4032d3c397564dfaf115c9003ca46c37aaf5bc7091637d50bf9aa6",
-        "size": 614757
-      }
-    },
-    {
-      "id": "dinghy",
-      "name": "Dinghy",
-      "maker": "zvenson",
-      "home": "https://github.com/zvenson/dinghy/tree/v0.6.1",
-      "model": "FM-1",
-      "version": "0.6.1",
-      "date": "2026-11-26",
-      "beta": true,
-      "identity": "FM-1_996",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/zvenson/dinghy/releases/download/v0.6.1/dinghy-0.6.1.fwsc",
-        "sha256": "3850a141d3d7d21c360dc763c0da1dff1fd4f46d3b03d737e86386799872d81c",
-        "size": 612256
       }
     },
     {
@@ -1954,28 +1260,6 @@
       }
     },
     {
-      "id": "drumtonic",
-      "name": "Drumtonic",
-      "maker": "Federico Ciapi",
-      "home": "https://github.com/fc79/drumtonic/tree/v0.9.8",
-      "model": "FM-1",
-      "version": "0.9.8",
-      "date": "2026-11-29",
-      "beta": true,
-      "identity": "FM-1_987",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "dinghy"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/fc79/drumtonic/releases/download/v0.9.8/drumtonic-0.9.8.fwsc",
-        "sha256": "953cae9be77cf7b57185264bb02c48dc9477a36ad5cb4239b2867af2947b11cf",
-        "size": 613179
-      }
-    },
-    {
       "id": "dub",
       "name": "DUB-1",
       "maker": "sbegueria",
@@ -2013,26 +1297,6 @@
         "url": "https://github.com/altessproduction/DUB-BOX-FM1/releases/download/v1.0.9/dub-box-1.0.9.fwsc",
         "sha256": "8cc61f631178a86f842ed15990bdda7b697452a749bd0f22fe0b5c0f24aa9333",
         "size": 613178
-      }
-    },
-    {
-      "id": "dubplate",
-      "name": "DUBPLATE",
-      "maker": "KyleWerle",
-      "home": "https://github.com/KyleWerle/DUBPLATE/tree/v0.9.1",
-      "model": "FM-1",
-      "version": "0.9.1",
-      "date": "2026-12-03",
-      "beta": true,
-      "identity": "FM-1_38000000",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/KyleWerle/DUBPLATE/releases/download/v0.9.1/DUBPLATE-0.9.1.fwsc",
-        "sha256": "e4c2305fa95113d61ee90e31adbe347ec6a7562bdea6895ab19619cf020ea461",
-        "size": 610924
       }
     },
     {
@@ -2076,26 +1340,6 @@
       }
     },
     {
-      "id": "echofield",
-      "name": "ECHOFIELD",
-      "maker": "PhilipsKnobs",
-      "home": "https://github.com/Philip-Bos/echofield-fm1/tree/v0.2.15",
-      "model": "FM-1",
-      "version": "0.2.15",
-      "date": "2026-11-17",
-      "beta": true,
-      "identity": "FM-1_324",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MIT",
-      "download": {
-        "url": "https://github.com/Philip-Bos/echofield-fm1/releases/download/v0.2.15/echofield-0.2.15.fwsc",
-        "sha256": "d536bce30b1fd5726002497e17637f810373651c6e49157e17beac736498120e",
-        "size": 611490
-      }
-    },
-    {
       "id": "elixir",
       "name": "Elixir",
       "maker": "Dan Majka",
@@ -2134,29 +1378,6 @@
       "link": "https://github.com/MikeTsak/Evanders-Music-Box--FM-1-LARP-firmware/releases/tag/v1.5.2"
     },
     {
-      "id": "estampie",
-      "name": "ESTAMPIE",
-      "maker": "Drew Robinson",
-      "home": "https://github.com/ocean/estampie/tree/v0.4.0",
-      "model": "FM-1",
-      "version": "0.4.0",
-      "date": "2026-11-21",
-      "beta": true,
-      "identity": "FM-1_378012",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "felucca",
-        "ghoulbox"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/ocean/estampie/releases/download/v0.4.0/estampie-0.4.0.fwsc",
-        "sha256": "025663c65b269b845f2c59abf6e04fcdf42cdcc9e010abbe8c0a26cdaa2dcceb",
-        "size": 610439
-      }
-    },
-    {
       "id": "etch",
       "name": "ETCH",
       "maker": "Joppe Sikken (SikkenWorks)",
@@ -2174,26 +1395,6 @@
         "url": "https://github.com/SikkenWorks/ETCH/releases/download/V1.88/ETCH-V1.88.fwsc",
         "sha256": "65bcb51012d81c9c8206c4843ce04b5c03177b8f09ed74313799ebec0798330f",
         "size": 610086
-      }
-    },
-    {
-      "id": "evilgenius",
-      "name": "EVIL GENIUS",
-      "maker": "Quixotic7",
-      "home": "https://github.com/Quixotic7/evilgenius/tree/v0.1.4",
-      "model": "FM-1",
-      "version": "0.1.4",
-      "date": "2026-11-17",
-      "beta": true,
-      "identity": "FM-1_45000104",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/Quixotic7/evilgenius/releases/download/v0.1.4/evilgenius-0.1.4.fwsc",
-        "sha256": "58399e80af1860ff142b1c45e578f910f195e84da1e0886fb8e8eff35d704a59",
-        "size": 1042154
       }
     },
     {
@@ -2299,88 +1500,6 @@
       }
     },
     {
-      "id": "fikhs",
-      "name": "FIKH-S",
-      "maker": "swtdr34mz",
-      "home": "https://github.com/swtdr34mz-afk/FIKH-S/tree/v0.4.4",
-      "model": "FM-1",
-      "version": "0.4.4",
-      "date": "2026-11-29",
-      "beta": true,
-      "identity": "FM-1_593000404",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/swtdr34mz-afk/FIKH-S/releases/download/v0.4.4/fikhs-0.4.4.fwsc",
-        "sha256": "52c6956e92bc626468c80704489c87abdc107e04ac548d851dba4b2a9bd0bb73",
-        "size": 616231
-      }
-    },
-    {
-      "id": "fimba",
-      "name": "FiMba-1",
-      "maker": "jadamsowers",
-      "home": "https://github.com/jadamsowers/fm1-fimba/tree/v0.7.0",
-      "model": "FM-1",
-      "version": "0.7.0",
-      "date": "2026-11-09",
-      "beta": true,
-      "identity": "FM-1_8000700",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/jadamsowers/fm1-fimba/releases/download/v0.7.0/fimba-0.7.0.fwsc",
-        "sha256": "c77036f22fb85a0922310cd50f40c00edbef504cbceffc7506468843dbe4dc34",
-        "size": 609659
-      }
-    },
-    {
-      "id": "fizz",
-      "name": "FIZZ",
-      "maker": "Quixotic7",
-      "home": "https://github.com/Quixotic7/FIZZ/tree/v0.13.0",
-      "model": "FM-1",
-      "version": "0.13.0",
-      "date": "2026-11-15",
-      "beta": true,
-      "identity": "FM-1_46001300",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/Quixotic7/FIZZ/releases/download/v0.13.0/fizz-0.13.0.fwsc",
-        "sha256": "f695bf2256f948caa4782fdc0554df17bca83d4b61f23453a5414dec7c614da2",
-        "size": 1042154
-      }
-    },
-    {
-      "id": "flat20",
-      "name": "FLAT-20",
-      "maker": "Brandon Matthews",
-      "home": "https://github.com/thenewwazoo/FLAT-20/tree/v0.4.0",
-      "model": "FM-1",
-      "version": "0.4.0",
-      "date": "2026-11-30",
-      "beta": true,
-      "identity": "FM-1_1978",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "dinghy"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/thenewwazoo/FLAT-20/releases/download/v0.4.0/flat20-0.4.0.fwsc",
-        "sha256": "e4743a12f143312a1731e15e4f0606f35712ee86d43a27949c27b579dbd48d9d",
-        "size": 612219
-      }
-    },
-    {
       "id": "floyd",
       "name": "SLOOP Floyd FM",
       "maker": "René Bohne",
@@ -2439,28 +1558,6 @@
       }
     },
     {
-      "id": "fm1800",
-      "name": "FM1-800",
-      "maker": "morbious22",
-      "home": "https://github.com/morbious22/FM1-800/tree/v0.12.5",
-      "model": "FM-1",
-      "version": "0.12.5",
-      "date": "2026-11-20",
-      "beta": true,
-      "identity": "FM-1_80086",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "felucca"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/morbious22/FM1-800/releases/download/v0.12.5/felucca.fwsc",
-        "sha256": "6a16968706aa9b74c16afce5a5ccdeb6a9e9cf1354e4c677885dbe22121803bb",
-        "size": 610286
-      }
-    },
-    {
       "id": "fm1again",
       "name": "FM-1 Again",
       "maker": "PolarPatch",
@@ -2481,26 +1578,6 @@
       }
     },
     {
-      "id": "fm1amy",
-      "name": "fm1-amy",
-      "maker": "Dan Ellis",
-      "home": "https://github.com/dpwe/fm1-amy/tree/v0.1.0",
-      "model": "FM-1",
-      "version": "0.1.0",
-      "date": "2026-11-10",
-      "beta": true,
-      "identity": "FM-1_269000100",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/dpwe/fm1-amy/releases/download/v0.1.0/fm1-amy-0.1.0.fwsc",
-        "sha256": "6aeeddcc5737c8d92192943ffc3d42b4b4cffbc0a7b50b3cf0b09826eb77162d",
-        "size": 609684
-      }
-    },
-    {
       "id": "fm1chimeravocal",
       "name": "FM-1 Chimera Vocal",
       "maker": "Shan-Sherif",
@@ -2515,26 +1592,6 @@
       "base": [],
       "licence": null,
       "link": "https://github.com/shan-sherif/fm-1-chimera-vocal/releases/tag/v1.1.1"
-    },
-    {
-      "id": "fm1dark",
-      "name": "FM1 Dark",
-      "maker": "cindulasai",
-      "home": "https://github.com/cindulasai/fm1-dark/tree/v0.9",
-      "model": "FM-1",
-      "version": "0.9",
-      "date": "2026-12-03",
-      "beta": true,
-      "identity": "FM-1_108000900",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/cindulasai/fm1-dark/releases/download/v0.9/fm1-dark-0.9.fwsc",
-        "sha256": "0a205ed1533a5d69bf519be9eaf4f98e845afdc37933fd1c70e06e7af18553a9",
-        "size": 611828
-      }
     },
     {
       "id": "fm1dock",
@@ -2579,88 +1636,6 @@
       }
     },
     {
-      "id": "fm1gta",
-      "name": "FM1_GTA",
-      "maker": "mlwilki",
-      "home": "https://github.com/mlwilki/FM1_GTA/tree/v0.7.0",
-      "model": "FM-1",
-      "version": "0.7.0",
-      "date": "2026-11-27",
-      "beta": true,
-      "identity": "FM-1_187",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "dinghy"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/mlwilki/FM1_GTA/releases/download/v0.7.0/fm1-gta-0.7.fwsc",
-        "sha256": "87aa1bf9bd6e9c19e5949d24b38b6c612d37ae240353bfedba20e6b00a150307",
-        "size": 610131
-      }
-    },
-    {
-      "id": "fm1gtamultiplayer",
-      "name": "FM1-GTA Multiplayer",
-      "maker": "mlwilki",
-      "home": "https://github.com/mlwilki/FM1_GTA_multiplayer/tree/v0.2.2",
-      "model": "FM-1",
-      "version": "0.2.2",
-      "date": "2026-11-27",
-      "beta": true,
-      "identity": "FM-1_107000202",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/mlwilki/FM1_GTA_multiplayer/releases/download/v0.2.2/fm1_gta_multiplayer-v0.2.2.fwsc",
-        "sha256": "1c876c8fdb7ab0ac5eea6151795692b9223ec1dea92c29157a04bbef16dcf4b5",
-        "size": 616816
-      }
-    },
-    {
-      "id": "fm1hero",
-      "name": "FM1-Hero",
-      "maker": "mlwilki",
-      "home": "https://github.com/mlwilki/FM1-Hero/tree/v0.1.4",
-      "model": "FM-1",
-      "version": "0.1.4",
-      "date": "2026-11-26",
-      "beta": true,
-      "identity": "FM-1_281",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/mlwilki/FM1-Hero/releases/download/v0.1.4/fm1-hero-0.1.4.fwsc",
-        "sha256": "a84fec3537d2711c8e381d6e8e238e51dabb7e19c648fc4e78330f636150061e",
-        "size": 610131
-      }
-    },
-    {
-      "id": "fm1midimania",
-      "name": "FM-1 Midi-Mania",
-      "maker": "Shan-Sherif",
-      "home": "https://github.com/shan-sherif/fm-1-midi-mania/tree/v0.9.4",
-      "model": "FM-1",
-      "version": "0.9.4",
-      "date": "2026-11-20",
-      "beta": true,
-      "identity": "FM-1_137094",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/shan-sherif/fm-1-midi-mania/releases/download/v0.9.4/midi-mania-0.9.4.fwsc",
-        "sha256": "4f6b67925ece35a9bf0fb561b89c426935d02db06f47cbd9631c760d8cb83384",
-        "size": 610635
-      }
-    },
-    {
       "id": "fm1multiverse",
       "name": "FM-1 Multiverse",
       "maker": "Matias Gay",
@@ -2680,28 +1655,6 @@
         "url": "https://github.com/matiasg-rgb/fm1-multiverse-combined/releases/download/v1.0.0/fm1-multiverse-vol1.fwsc",
         "sha256": "d51d0229e16fe28c80b2eafa14580aaa1780a8167ffa88052891b364c4a5aabb",
         "size": 612231
-      }
-    },
-    {
-      "id": "fm1pockettutor",
-      "name": "FM1 Pocket Tutor",
-      "maker": "Wellington Saam",
-      "home": "https://github.com/wellingtonsaam/fm1-pocket-tutor/tree/v0.7",
-      "model": "FM-1",
-      "version": "0.7",
-      "date": "2026-11-23",
-      "beta": true,
-      "identity": "FM-1_902",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "dinghy"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/wellingtonsaam/fm1-pocket-tutor/releases/download/v0.7/fm1-pocket-tutor-0.7.fwsc",
-        "sha256": "628e596a6f06d1059f8eff875f64bca0275d49cbdb7f96b25610755b389893a1",
-        "size": 266094
       }
     },
     {
@@ -2727,28 +1680,6 @@
       }
     },
     {
-      "id": "fm1sid",
-      "name": "FM-1 SID",
-      "maker": "Joakim Eriksson",
-      "home": "https://github.com/joakimeriksson/fm1-sid/tree/v0.3",
-      "model": "FM-1",
-      "version": "0.3",
-      "date": "2026-10-25",
-      "beta": true,
-      "identity": "FM-1_900",
-      "layout": "015",
-      "chip": "old",
-      "base": [
-        "fm1dock"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/joakimeriksson/fm1-sid/releases/download/v0.3/fm1-sid-0.3.fwsc",
-        "sha256": "30fbbeb839e34eb9cd06b543b9142cce3a937d6b0a221e9985412cebba324ed3",
-        "size": 610110
-      }
-    },
-    {
       "id": "fm1tonic",
       "name": "FM1 TONIC",
       "maker": "Luigi Rossi",
@@ -2766,26 +1697,6 @@
         "url": "https://github.com/luigirossi-music/fm1-tonic/releases/download/v1.9.5/fm1-tonic-1.9.5.fwsc",
         "sha256": "ae9969e8e521020adc795971e780e63aa82196767d81e22f1e77c59abcedada3",
         "size": 609684
-      }
-    },
-    {
-      "id": "fm1trax",
-      "name": "FM1-TRAX",
-      "maker": "jartificer",
-      "home": "https://github.com/jartificer/fm1-trax/tree/v0.9.6",
-      "model": "FM-1",
-      "version": "0.9.6",
-      "date": "2026-12-03",
-      "beta": true,
-      "identity": "FM-1_601",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/jartificer/fm1-trax/releases/download/v0.9.6/fm1trax.fwsc",
-        "sha256": "113fc0f8eafe6f75c3ae033491a7951fad56078f9c65facd658073746c87ad05",
-        "size": 609661
       }
     },
     {
@@ -2829,28 +1740,6 @@
       }
     },
     {
-      "id": "fmav1",
-      "name": "FMav-1",
-      "maker": "wootrop & gpix",
-      "home": "https://github.com/wootr0p/fmav1/tree/v0.6.4",
-      "model": "FM-1",
-      "version": "0.6.4",
-      "date": "2026-11-20",
-      "beta": true,
-      "identity": "FM-1_3628",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "dinghy"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/wootr0p/fmav1/releases/download/v0.6.4/fmav1-0.6.4.fwsc",
-        "sha256": "9ab30bda5cdef9b8deef58214fac678805d20dd812a1d18c030813f4a050a929",
-        "size": 612224
-      }
-    },
-    {
       "id": "fmdj",
       "name": "FMDj",
       "maker": "DEADACTIVE",
@@ -2891,26 +1780,6 @@
       }
     },
     {
-      "id": "fmfam",
-      "name": "FM-FAM",
-      "maker": "David Amo",
-      "home": "https://github.com/davidamomusic/fm-fam/tree/v0.3.1",
-      "model": "FM-1",
-      "version": "0.3.1",
-      "date": "2026-11-12",
-      "beta": true,
-      "identity": "FM-1_111",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/davidamomusic/fm-fam/releases/download/v0.3.1/fm-fam-0.3.1.fwsc",
-        "sha256": "209aa47e147cefb1d59c7bae5cff205a89808faf9d85ba033bee6ecbc990bba9",
-        "size": 614684
-      }
-    },
-    {
       "id": "fmini",
       "name": "FMini-1",
       "maker": "Ruppert",
@@ -2930,108 +1799,6 @@
         "url": "https://github.com/ruppert/fmini-1/releases/download/v2.6.0/fmini-1-fm1-2.6.0.fwsc",
         "sha256": "625f315af1dcc78ee4251c1626a31b967667c4f396f1bcca454c570930979cf4",
         "size": 610220
-      }
-    },
-    {
-      "id": "fmkick",
-      "name": "FM-KICK",
-      "maker": "David Amo",
-      "home": "https://github.com/davidamomusic/fm-kick/tree/v0.5.1",
-      "model": "FM-1",
-      "version": "0.5.1",
-      "date": "2026-11-19",
-      "beta": true,
-      "identity": "FM-1_222",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/davidamomusic/fm-kick/releases/download/v0.5.1/fm-kick-0.5.1.fwsc",
-        "sha256": "bae8ab53fe6c4b94a083a2ecd8f81c34df473695566d64401206f9d5f9f6ebf4",
-        "size": 614938
-      }
-    },
-    {
-      "id": "fmlarynx",
-      "name": "FMLarynx",
-      "maker": "Presethead",
-      "home": "https://github.com/ejtb76/FMLarynx/tree/v0.4.2",
-      "model": "FM-1",
-      "version": "0.4.2",
-      "date": "2026-11-15",
-      "beta": true,
-      "identity": "FM-1_984000402",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "dinghy"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/ejtb76/FMLarynx/releases/download/v0.4.2/fmlarynx-0.4.2.fwsc",
-        "sha256": "845dbf1c6f6cbbf1406de49d304e9838f9e04390c953619ece1f94e70c0077bf",
-        "size": 614938
-      }
-    },
-    {
-      "id": "fmy262",
-      "name": "FMY262",
-      "maker": "Mr. Tracy Evans",
-      "home": "https://github.com/jpark-spec/fmy262/tree/v0.8.3",
-      "model": "FM-1",
-      "version": "0.8.3",
-      "date": "2026-11-25",
-      "beta": true,
-      "identity": "FM-1_7800",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-2.0",
-      "download": {
-        "url": "https://github.com/jpark-spec/fmy262/releases/download/v0.8.3/fmy262-0.8.3.fwsc",
-        "sha256": "c79c4e72745f51b8c9db0ae867814b485ad905e6aa3a188c1ba6d5fb1a71089b",
-        "size": 616231
-      }
-    },
-    {
-      "id": "fomajam",
-      "name": "FOMAJAM",
-      "maker": "konsumer",
-      "home": "https://github.com/konsumer/fomajam/tree/v0.1.12",
-      "model": "FM-1",
-      "version": "0.1.12",
-      "date": "2026-11-10",
-      "beta": true,
-      "identity": "FM-1_961",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/konsumer/fomajam/releases/download/v0.1.12/fomajam-0.1.12.fwsc",
-        "sha256": "b18d747f4e005f392a4071a00847268fe244d5e4e7d8bd7a359c25bd9dc3ac88",
-        "size": 610132
-      }
-    },
-    {
-      "id": "fomni",
-      "name": "FoMni",
-      "maker": "Charles Vestal",
-      "home": "https://github.com/charlesvestal/fm1-fomni/tree/v0.5.1",
-      "model": "FM-1",
-      "version": "0.5.1",
-      "date": "2026-11-29",
-      "beta": true,
-      "identity": "FM-1_8000501",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/charlesvestal/fm1-fomni/releases/download/v0.5.1/omni-0.5.1.fwsc",
-        "sha256": "88c020ea48a77c771372e55f64ef104f1fe092f7bf6006207ab6bc0e2f9bc332",
-        "size": 609659
       }
     },
     {
@@ -3074,28 +1841,6 @@
         "url": "https://github.com/StripedBear/freitakt/releases/download/v1.0.1/freitakt-1.0.1.fwsc",
         "sha256": "07cd01779d8db735c09171fe8be1ef091e6f3b643a138e430db795e0eefbee6c",
         "size": 609649
-      }
-    },
-    {
-      "id": "frodhes",
-      "name": "Frodhes",
-      "maker": "Leonardo Mirabal",
-      "home": "https://github.com/leonardoMirabal/frodhes/tree/v0.9.17",
-      "model": "FM-1",
-      "version": "0.9.17",
-      "date": "2026-12-03",
-      "beta": true,
-      "identity": "FM-1_958",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "dinghy"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/leonardoMirabal/frodhes/releases/download/v0.9.17/frodhes-0.9.17-c1.fwsc",
-        "sha256": "98d88978b4099aab11aa1ac9b865185e89808c259de4b60164a03d58b3f1968b",
-        "size": 612225
       }
     },
     {
@@ -3159,46 +1904,6 @@
       }
     },
     {
-      "id": "gargoyle",
-      "name": "GARGOYLE",
-      "maker": "swtdr34mz",
-      "home": "https://github.com/swtdr34mz-afk/GARGOYLE/tree/v0.1.9",
-      "model": "FM-1",
-      "version": "0.1.9",
-      "date": "2026-11-27",
-      "beta": true,
-      "identity": "FM-1_594000109",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/swtdr34mz-afk/GARGOYLE/releases/download/v0.1.9/gargoyle-0.1.9.fwsc",
-        "sha256": "e3c97dad28e8b5889d5203d847a7acc4e231105a7f3143873b93cc1d548a15ea",
-        "size": 616231
-      }
-    },
-    {
-      "id": "gator",
-      "name": "GATOR",
-      "maker": "ivanvoid",
-      "home": "https://github.com/npi3pak/fm1-gator/tree/v0.6",
-      "model": "FM-1",
-      "version": "0.6",
-      "date": "2026-10-17",
-      "beta": true,
-      "identity": "FM-1_906",
-      "layout": "015",
-      "chip": "old",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/npi3pak/fm1-gator/releases/download/v0.6/gator-0.6.fwsc",
-        "sha256": "52bcd2428c098b373f237622a392424069219b83d87f7a5606ca91cf28430bfb",
-        "size": 610019
-      }
-    },
-    {
       "id": "ghoulbox",
       "name": "GHOULBOX",
       "maker": "Jason Persinger",
@@ -3216,26 +1921,6 @@
         "url": "https://github.com/jasonpersinger/ghoulbox-fm1-dungeon-synth/releases/download/ghoulbox-v2.4.1/ghoulbox-2.4.1.fwsc",
         "sha256": "306b95a341a49f90d17fb4b555d91c10fef8de04ef5d18a4ff8a7ab41c205886",
         "size": 610086
-      }
-    },
-    {
-      "id": "gio",
-      "name": "GIO-1",
-      "maker": "Guinan",
-      "home": "https://github.com/GuinanNo1/fm1-gio/tree/v0.3.1-beta",
-      "model": "FM-1",
-      "version": "0.3.1-beta",
-      "date": "2026-11-17",
-      "beta": true,
-      "identity": "FM-1_58000301",
-      "layout": "015",
-      "chip": "old",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/GuinanNo1/fm1-gio/releases/download/v0.3.1-beta/gio-0.3.1-beta.fwsc",
-        "sha256": "c29512d8db308fa57bf8be159336403e866288679d16a4744948b65abcba91ce",
-        "size": 611496
       }
     },
     {
@@ -3259,26 +1944,6 @@
       }
     },
     {
-      "id": "glyphboxfm1pocket",
-      "name": "GlyphBox: FM-1 Pocket",
-      "maker": "NoxBright",
-      "home": "https://github.com/NoxBright/GlyphBox-FM-1-Pocket/tree/v0.3",
-      "model": "FM-1",
-      "version": "0.3",
-      "date": "2026-12-03",
-      "beta": true,
-      "identity": "FM-1_639",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MIT",
-      "download": {
-        "url": "https://github.com/NoxBright/GlyphBox-FM-1-Pocket/releases/download/v0.3/glyphbox-0.3.fwsc",
-        "sha256": "9d2262bc295c3024db727771496e4ccc924dc031381717fb9536fa653040071d",
-        "size": 616816
-      }
-    },
-    {
       "id": "golana",
       "name": "Golana",
       "maker": "Gadlele",
@@ -3295,26 +1960,6 @@
       "download": {
         "url": "https://github.com/Gadlele/Golana/releases/download/golana-v1.3/Golana-1.3.fwsc",
         "sha256": "49806d009e140d1e90a1396d0f8caf54870d9d633d3ade2718ec0461b9501745",
-        "size": 610086
-      }
-    },
-    {
-      "id": "golanadz",
-      "name": "Golana DZ Edition",
-      "maker": "dzwerg",
-      "home": "https://github.com/dzwerg/Golana-DZ/tree/v0.1.0-beta",
-      "model": "FM-1",
-      "version": "0.1.0-beta",
-      "date": "2026-10-17",
-      "beta": true,
-      "identity": "FM-1_900",
-      "layout": "015",
-      "chip": "old",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/dzwerg/Golana-DZ/releases/download/v0.1.0-beta/Golana-DZ-v0.1.0-beta.fwsc",
-        "sha256": "b93e2c911366037031e83c9a366158ca090aa2eb9c939889e9e5982dfc568ca7",
         "size": 610086
       }
     },
@@ -3381,26 +2026,6 @@
       }
     },
     {
-      "id": "guitchordi",
-      "name": "GuitChordi",
-      "maker": "Stoogs",
-      "home": "https://github.com/stoogs/guitchordi/tree/v0.1.0-beta.1",
-      "model": "FM-1",
-      "version": "0.1.0-beta.1",
-      "date": "2026-10-26",
-      "beta": true,
-      "identity": "FM-1_982",
-      "layout": "015",
-      "chip": "old",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/stoogs/guitchordi/releases/download/v0.1.0-beta.1/guitchordi-v0.1.0-beta.1.fwsc",
-        "sha256": "330396f043093bcdda65aacbd0098dd1fc1f253a17d5707db19ff5d971e05217",
-        "size": 609684
-      }
-    },
-    {
       "id": "guru600",
       "name": "Guru-600",
       "maker": "Marc Massé",
@@ -3420,46 +2045,6 @@
         "url": "https://github.com/MarcGoudy/guru-600/releases/download/v1.4.3/guru-600-1.4.3.fwsc",
         "sha256": "48bb2182b6ecf32afbff4bfa06020e7b70adf6ab5fc1520ce7a2effb51d76219",
         "size": 619265
-      }
-    },
-    {
-      "id": "gwaan1",
-      "name": "GWAAN-1",
-      "maker": "FEDLIC TOKYO",
-      "home": "https://github.com/fedlic/fm1-gwaan1/tree/v0.4.3",
-      "model": "FM-1",
-      "version": "0.4.3",
-      "date": "2026-11-24",
-      "beta": true,
-      "identity": "FM-1_1400010000",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MIT",
-      "download": {
-        "url": "https://github.com/fedlic/fm1-gwaan1/releases/download/v0.4.3/gwaan1-0.4.3.fwsc",
-        "sha256": "d8f138555d8d9e316ea6b757dedb357acd214970955c68cc7a7a8cf380c8c9b9",
-        "size": 616231
-      }
-    },
-    {
-      "id": "h1",
-      "name": "h1",
-      "maker": "Jake Handy",
-      "home": "https://github.com/jakehandy/h1/tree/v0.4.0",
-      "model": "FM-1",
-      "version": "0.4.0",
-      "date": "2026-11-27",
-      "beta": true,
-      "identity": "FM-1_481000400",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MIT",
-      "download": {
-        "url": "https://github.com/jakehandy/h1/releases/download/v0.4.0/h1-0.4.0.fwsc",
-        "sha256": "e4c76478e8093d89a108d0f11e8ad3cae299a239ae950eb1cd2a1abafa8045a1",
-        "size": 616099
       }
     },
     {
@@ -3605,26 +2190,6 @@
       "link": "https://rustypawz.github.io/fm1-HYP1/"
     },
     {
-      "id": "insertcoin",
-      "name": "INSERT COIN",
-      "maker": "swtdr34mz (based on Blop by Obsimo)",
-      "home": "https://github.com/swtdr34mz-afk/INSERT_COIN/tree/v0.9",
-      "model": "FM-1",
-      "version": "0.9",
-      "date": "2026-11-24",
-      "beta": true,
-      "identity": "FM-1_573000900",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/swtdr34mz-afk/INSERT_COIN/releases/download/v0.9/insertcoin-0.9.fwsc",
-        "sha256": "b88dfbb3d7e4a65b5b8b08049b4a28d37953ee39d25b2114c19c6fc816097254",
-        "size": 616059
-      }
-    },
-    {
       "id": "ison",
       "name": "Ison",
       "maker": "Akashic Trance Machines",
@@ -3682,26 +2247,6 @@
         "url": "https://github.com/BunnyOrchard/jam-playground/releases/download/jam-1.2.0/jam-1.2.0.fwsc",
         "sha256": "be3f972864fcc7a38b813991b18eac17bef3213441bac4db19dabd7a6fdb7214",
         "size": 609657
-      }
-    },
-    {
-      "id": "jamtrack",
-      "name": "JAMTRACK",
-      "maker": "PhilipsKnobs",
-      "home": "https://github.com/Philip-Bos/jamtrack-fm1/tree/v0.2.3",
-      "model": "FM-1",
-      "version": "0.2.3",
-      "date": "2026-11-09",
-      "beta": true,
-      "identity": "FM-1_5268000203",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MIT",
-      "download": {
-        "url": "https://github.com/Philip-Bos/jamtrack-fm1/releases/download/v0.2.3/jamtrack-0.2.3.fwsc",
-        "sha256": "4111f8e9b2019ba4bbc1d3137c490ffcd4261574ad7265992dc15ef0806e1902",
-        "size": 611490
       }
     },
     {
@@ -3763,28 +2308,6 @@
       }
     },
     {
-      "id": "juicy",
-      "name": "Juicy",
-      "maker": "Daniel Gilbert",
-      "home": "https://github.com/DanielGilbert/Juicy/tree/v0.1",
-      "model": "FM-1",
-      "version": "0.1",
-      "date": "2026-11-15",
-      "beta": true,
-      "identity": "FM-1_8860001",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "dinghy"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/DanielGilbert/Juicy/releases/download/v0.1/juicy-0.1.fwsc",
-        "sha256": "ca5e969dc06ee3c677a52a5b2b998974c9011921b0b36a884ec80d75b355286a",
-        "size": 612237
-      }
-    },
-    {
       "id": "karma",
       "name": "KARMA",
       "maker": "Ariel Muchnik",
@@ -3802,68 +2325,6 @@
         "url": "https://github.com/eatyourgreensstudio-dotcom/karma-fm1/releases/download/v3.1.6/karma-3.1.6.fwsc",
         "sha256": "e9620b28b2d29f816036dbf40f824b9339da6b68ab0a0cead8c65135152c41e1",
         "size": 610092
-      }
-    },
-    {
-      "id": "kawa",
-      "name": "KAWA",
-      "maker": "Omnipotard",
-      "home": "https://github.com/Guizmoh/Kawa-Tracker-Fm1/tree/v0.9",
-      "model": "FM-1",
-      "version": "0.9",
-      "date": "2026-11-09",
-      "beta": true,
-      "identity": "FM-1_957",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "dinghy"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/Guizmoh/Kawa-Tracker-Fm1/releases/download/v0.9/kawa-0.9.fwsc",
-        "sha256": "05bd45948f591159780c025d637aa04629501ceb93b4d00e86a56ad3cc6dc1b4",
-        "size": 610280
-      }
-    },
-    {
-      "id": "keystepone",
-      "name": "keySTEP ONE",
-      "maker": "dzwerg",
-      "home": "https://github.com/dzwerg/keySTEP-ONE/tree/v0.5.42",
-      "model": "FM-1",
-      "version": "0.5.42",
-      "date": "2026-11-10",
-      "beta": true,
-      "identity": "FM-1_74000542",
-      "layout": "015",
-      "chip": "old",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/dzwerg/keySTEP-ONE/releases/download/v0.5.42/keystep-one-0.5.42.fwsc",
-        "sha256": "9de60f29818022dd72cd2c098b91c9d27427bd8898682cf0c30863fc5754569b",
-        "size": 611496
-      }
-    },
-    {
-      "id": "kicksidesidekick",
-      "name": "KickSide SideKick",
-      "maker": "Kyle (kjs4discovery)",
-      "home": "https://github.com/kjs4discovery/kicksidesidekick/tree/v0.10.7",
-      "model": "FM-1",
-      "version": "0.10.7",
-      "date": "2026-11-23",
-      "beta": true,
-      "identity": "FM-1_84001007",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/kjs4discovery/kicksidesidekick/releases/download/v0.10.7/fm1acc-0.10.7-m104.fwsc",
-        "sha256": "ba70e1c02e276ecc1673330899200a38b5d688d0cffabaec88be9c374151dfad",
-        "size": 611527
       }
     },
     {
@@ -3906,66 +2367,6 @@
         "url": "https://github.com/BlackKittenDevices/kitten-rack/releases/download/v1.5.0/kitten-rack-1.5.0.fwsc",
         "sha256": "3ef77c39ec5d720d17b021fb936e73bef33dcb65560ae3e0e78e05eb5c1c261d",
         "size": 610223
-      }
-    },
-    {
-      "id": "klpdarkvave",
-      "name": "KLP Darkvave",
-      "maker": "Kai Laigo Productions",
-      "home": "https://github.com/Kaikani/klp-darkvave/tree/v0.13",
-      "model": "FM-1",
-      "version": "0.13",
-      "date": "2026-12-03",
-      "beta": true,
-      "identity": "FM-1_557001300",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/Kaikani/klp-darkvave/releases/download/v0.13/klpdarkvave-0.13.fwsc",
-        "sha256": "818c1bc8093209463a34f858102da5205c14f421141a5109d7445d6634320b13",
-        "size": 616567
-      }
-    },
-    {
-      "id": "kriechstrom",
-      "name": "KRIECHSTROM",
-      "maker": "Grigorii Bezborodov",
-      "home": "https://github.com/Xforsa/kriechstrom/tree/v0.5.2",
-      "model": "FM-1",
-      "version": "0.5.2",
-      "date": "2026-11-20",
-      "beta": true,
-      "identity": "FM-1_57810002",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/Xforsa/kriechstrom/releases/download/v0.5.2/kriechstrom-0.5.2.fwsc",
-        "sha256": "3f7e6e28951f50579e68293225b9151f2ce6e4c56562d5228a64d176b5a2f3e4",
-        "size": 610286
-      }
-    },
-    {
-      "id": "krisjangle",
-      "name": "Kris Jangle",
-      "maker": "w33tSnx",
-      "home": "https://github.com/doohinkus/kris-jangle/tree/v0.15",
-      "model": "FM-1",
-      "version": "0.15",
-      "date": "2026-11-19",
-      "beta": true,
-      "identity": "FM-1_20001500",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/doohinkus/kris-jangle/releases/download/v0.15/kris-jangle-0.15.fwsc",
-        "sha256": "8f67370a58b435781011ab7b2a6d114d99a479f7c83b5bdd43f98e54ec2f4fb1",
-        "size": 614938
       }
     },
     {
@@ -4033,110 +2434,6 @@
       }
     },
     {
-      "id": "loafbreaker",
-      "name": "LOAF BREAKER",
-      "maker": "FLEXOR",
-      "home": "https://github.com/FLEXOR-R/loaf-breaker/tree/loaf-v0.9.116",
-      "model": "FM-1",
-      "version": "0.9.116",
-      "date": "2026-12-03",
-      "beta": true,
-      "identity": "FM-1_2623021016",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "choppah"
-      ],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/FLEXOR-R/loaf-breaker/releases/download/loaf-v0.9.116/loaf-breaker-0.9.116.fwsc",
-        "sha256": "eed25948dd7f3668adb642a12c80acfed410f70bc38f98b96f71fb4f55873003",
-        "size": 621478
-      }
-    },
-    {
-      "id": "lofm1",
-      "name": "LoFM-1",
-      "maker": "Stephen Cummins",
-      "home": "https://github.com/stephencummins/fm1-lofm/tree/v0.1.0",
-      "model": "FM-1",
-      "version": "0.1.0",
-      "date": "2026-12-03",
-      "beta": true,
-      "identity": "FM-1_357000100",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/stephencummins/fm1-lofm/releases/download/v0.1.0/lofm-0.1.0.fwsc",
-        "sha256": "b2e9becb467dc033f44086fd216c3b05991776f0eba54d3b565203a275b34b5c",
-        "size": 616816
-      }
-    },
-    {
-      "id": "loom",
-      "name": "LOOM-8",
-      "maker": "Charles Vestal",
-      "home": "https://github.com/charlesvestal/fm1-loom/tree/v0.22.1",
-      "model": "FM-1",
-      "version": "0.22.1",
-      "date": "2026-12-02",
-      "beta": true,
-      "identity": "FM-1_10002201",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/charlesvestal/fm1-loom/releases/download/v0.22.1/loom-0.22.1.fwsc",
-        "sha256": "8ac49fffe8617ed1a16cfeec8c3ec5636fbdf570b39218cfa9910bbddd50af43",
-        "size": 723220
-      }
-    },
-    {
-      "id": "loomfm1",
-      "name": "Loom FM-1",
-      "maker": "Co-oscillator",
-      "home": "https://github.com/Co-oscillator/Loom-FM-1/tree/v0.1.0",
-      "model": "FM-1",
-      "version": "0.1.0",
-      "date": "2026-10-18",
-      "beta": true,
-      "identity": "FM-1_985",
-      "layout": "015",
-      "chip": "old",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/Co-oscillator/Loom-FM-1/releases/download/v0.1.0/loom-groovebox.fwsc",
-        "sha256": "bbb5ba438d62e947158c614b18ac37264a64a472a077d57eb271acb60f6f47af",
-        "size": 610086
-      }
-    },
-    {
-      "id": "loopheads",
-      "name": "LOOPHEADS",
-      "maker": "Jaak St-Jaaques",
-      "home": "https://github.com/jaak-stjaaques/LOOPHEADS-public/tree/v0.1.2",
-      "model": "FM-1",
-      "version": "0.1.2",
-      "date": "2026-11-19",
-      "beta": true,
-      "identity": "FM-1_566741",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "dinghy"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/jaak-stjaaques/LOOPHEADS-public/releases/download/v0.1.2/loopheads_0.1.2.fwsc",
-        "sha256": "10749ba604b4b616909859b2a4260dab8c7ccbfcfad03dd4d9cc867faf3262ee",
-        "size": 612227
-      }
-    },
-    {
       "id": "lowreyfmv11",
       "name": "Lowrey FM v1.1",
       "maker": "Lowrey FM v1.1",
@@ -4154,48 +2451,6 @@
         "url": "https://github.com/dialAdrone/Lowrey-FM-v-1.0/releases/download/lowreyFM/lowrey_fm_v1_1.fwsc",
         "sha256": "3e8cde1503903edb9290b2e3148b20fc4e027d666fc67e11388e16960d17cbec",
         "size": 615646
-      }
-    },
-    {
-      "id": "lrry",
-      "name": "L/RRY",
-      "maker": "OSCILL/R",
-      "home": "https://github.com/oscillr/LRRY/tree/v0.3.0-beta",
-      "model": "FM-1",
-      "version": "0.3.0-beta",
-      "date": "2026-12-02",
-      "beta": true,
-      "identity": "FM-1_9177",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/oscillr/LRRY/releases/download/v0.3.0-beta/lrry-0.3.0-beta.fwsc",
-        "sha256": "ff5c280cf85fa4852e5c5da1fb3c81be3e6d1aaf24a2bc61e559c0a6fb0e47fd",
-        "size": 616123
-      }
-    },
-    {
-      "id": "lsdjburrito",
-      "name": "LSDJ Burrito",
-      "maker": "Dreamy_bacon",
-      "home": "https://github.com/dreamsofbacon/lsdj-burrito-src/tree/v0.9.97",
-      "model": "FM-1",
-      "version": "0.9.97",
-      "date": "2026-11-08",
-      "beta": true,
-      "identity": "FM-1_537000997",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "felucca"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/dreamsofbacon/lsdj-burrito-src/releases/download/v0.9.97/lsdj-burrito-0.9.97.fwsc",
-        "sha256": "5cf2d3caac4addc30840d57dd508f25982cbd10075462dc87bcd46b270ac629b",
-        "size": 612489
       }
     },
     {
@@ -4339,26 +2594,6 @@
       }
     },
     {
-      "id": "mb1",
-      "name": "MB-1",
-      "maker": "Leonardo Lopez Chavira",
-      "home": "https://github.com/leonardolopezchavira/minibrute-fm1/tree/v0.25.1",
-      "model": "FM-1",
-      "version": "0.25.1",
-      "date": "2026-11-25",
-      "beta": true,
-      "identity": "FM-1_49002501",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MIT",
-      "download": {
-        "url": "https://github.com/leonardolopezchavira/minibrute-fm1/releases/download/v0.25.1/mb1-0.25.1.fwsc",
-        "sha256": "a79deb172ccae31dfc9cd0ccd6d05635dc25134d6dd9ff422d23ce9a0f068690",
-        "size": 614938
-      }
-    },
-    {
       "id": "mc1",
       "name": "MC-1",
       "maker": "dspaudio",
@@ -4377,22 +2612,6 @@
         "sha256": "cb0b5454d3e459da11489f73818d4537093907aa13adee0230f3404227a701e4",
         "size": 610089
       }
-    },
-    {
-      "id": "mdma",
-      "name": "MDMA",
-      "maker": "mdmarinato",
-      "home": "https://github.com/mdmarinato/MDMA/tree/v0.5.7",
-      "model": "FM-1",
-      "version": "0.5.7",
-      "date": "2026-11-26",
-      "beta": true,
-      "identity": "FM-1_63620001",
-      "layout": null,
-      "chip": "new",
-      "base": [],
-      "licence": null,
-      "link": "https://github.com/mdmarinato/MDMA/releases/tag/v0.5.7"
     },
     {
       "id": "medievalmonsterssounds",
@@ -4435,46 +2654,6 @@
       }
     },
     {
-      "id": "metronome",
-      "name": "METRONOME",
-      "maker": "Da-Wei Lee",
-      "home": "https://github.com/daviddwlee84/fm1-metronome/tree/v0.4",
-      "model": "FM-1",
-      "version": "0.4",
-      "date": "2026-11-20",
-      "beta": true,
-      "identity": "FM-1_59000400",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/daviddwlee84/fm1-metronome/releases/download/v0.4/metronome-0.4.fwsc",
-        "sha256": "81a09bef0852ea0322edb6f4a71fb94e2bb19dee112da7753e08d4bdc1c3a19e",
-        "size": 616003
-      }
-    },
-    {
-      "id": "midimon",
-      "name": "MIDIMON",
-      "maker": "ignis32",
-      "home": "https://github.com/ignis32/midimonitor_fm1/tree/v0.5",
-      "model": "FM-1",
-      "version": "0.5",
-      "date": "2026-11-08",
-      "beta": true,
-      "identity": "FM-1_88000500",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/ignis32/midimonitor_fm1/releases/download/v0.5/midimon-0.5.fwsc",
-        "sha256": "8d13651e14a84a68107832de5d5fa569fa1b645a051745d8f6aed9356c254159",
-        "size": 614938
-      }
-    },
-    {
       "id": "mightyarcade",
       "name": "Mighty Arcade",
       "maker": "Moby Pixel",
@@ -4512,44 +2691,6 @@
         "url": "https://github.com/NickCulbertson/FM1-Mighty-Arp/releases/download/v1.5/mightyarp-1.5.fwsc",
         "sha256": "7f15b86d7412f1b76e27405a6bd7b368055322e94efea914f8dc52c22e85b54f",
         "size": 614938
-      }
-    },
-    {
-      "id": "mikufm",
-      "name": "Miku-FM",
-      "maker": "Michael Perry",
-      "home": "https://github.com/MichaelAPerry/MIKU-FM1/tree/v0.9",
-      "model": "FM-1",
-      "version": "0.9",
-      "date": "2026-11-19",
-      "beta": true,
-      "identity": "FM-1_39000900",
-      "layout": null,
-      "chip": "new",
-      "base": [
-        "dinghy"
-      ],
-      "licence": "GPL-3.0",
-      "link": "https://github.com/MichaelAPerry/MIKU-FM1/releases/tag/v0.9"
-    },
-    {
-      "id": "min1",
-      "name": "MIN-1",
-      "maker": "Reytian",
-      "home": "https://github.com/Reytian/fm1-min1/tree/v0.2.1",
-      "model": "FM-1",
-      "version": "0.2.1",
-      "date": "2026-10-16",
-      "beta": true,
-      "identity": "FM-1_5000201",
-      "layout": "015",
-      "chip": "old",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/Reytian/fm1-min1/releases/download/v0.2.1/min-0.2.1.fwsc",
-        "sha256": "82715d6ee18c8b12c287d614c131a4fb37f8606d811ae23301f1cd42bd4548c3",
-        "size": 609657
       }
     },
     {
@@ -4639,126 +2780,6 @@
       }
     },
     {
-      "id": "modelar",
-      "name": "MODELAR",
-      "maker": "Hirakos",
-      "home": "https://github.com/hirakos999/MODELAR/tree/v0.3",
-      "model": "FM-1",
-      "version": "0.3",
-      "date": "2026-10-22",
-      "beta": true,
-      "identity": "FM-1_42000300",
-      "layout": "015",
-      "chip": "old",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/hirakos999/MODELAR/releases/download/v0.3/modelar-0.3.fwsc",
-        "sha256": "14de4b6efdc5550149fe745158b22929d13fcfa6268bc751ace7eb27f21ffeac",
-        "size": 610136
-      }
-    },
-    {
-      "id": "modularcompagnonfm1",
-      "name": "Modular Compagnon FM-1",
-      "maker": "Alexis Arakis (Bungle Society)",
-      "home": "https://github.com/bunglesociety/modular-compagnon-fm1/tree/v0.9.3-beta",
-      "model": "FM-1",
-      "version": "0.9.3-beta",
-      "date": "2026-11-26",
-      "beta": true,
-      "identity": "FM-1_893",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/bunglesociety/modular-compagnon-fm1/releases/download/v0.9.3-beta/modular-compagnon-fm1-0.9.3.fwsc",
-        "sha256": "3226b0808e7ea61c5675177cec42f9b6b1a7f568e75ec45c78fdbb0735dca472",
-        "size": 610090
-      }
-    },
-    {
-      "id": "modularkoi",
-      "name": "Modular Koi",
-      "maker": "Alexis Arakis (Bungle Society)",
-      "home": "https://github.com/bunglesociety/modular-koi/tree/v0.1.3-beta",
-      "model": "FM-1",
-      "version": "0.1.3-beta",
-      "date": "2026-11-26",
-      "beta": true,
-      "identity": "FM-1_892",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/bunglesociety/modular-koi/releases/download/v0.1.3-beta/modular-koi-0.1.3.fwsc",
-        "sha256": "078d8d01ed31bf012b019415fd56d75457c8e3d9d58c83ded68c2e017017ecd5",
-        "size": 610090
-      }
-    },
-    {
-      "id": "modularlandscape",
-      "name": "Modular Landscape",
-      "maker": "Alexis Arakis (Bungle Society)",
-      "home": "https://github.com/bunglesociety/modular-landscape/tree/v0.4.2",
-      "model": "FM-1",
-      "version": "0.4.2",
-      "date": "2026-11-26",
-      "beta": true,
-      "identity": "FM-1_894",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/bunglesociety/modular-landscape/releases/download/v0.4.2/modular-landscape-fm1-0.4.2.fwsc",
-        "sha256": "84c0f973c13df839cf834d34e4a063229bfcbb57dc9a6cbc34bf6af00301316a",
-        "size": 610090
-      }
-    },
-    {
-      "id": "modularone",
-      "name": "Modular One",
-      "maker": "Alexis Arakis (Bungle Society)",
-      "home": "https://github.com/bunglesociety/modular-one/tree/v0.4.3-beta",
-      "model": "FM-1",
-      "version": "0.4.3-beta",
-      "date": "2026-11-26",
-      "beta": true,
-      "identity": "FM-1_891",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/bunglesociety/modular-one/releases/download/v0.4.3-beta/modular-one-0.4.3.fwsc",
-        "sha256": "927b5f02086695c66eae2e5150bc01df92b20dc920f601b11be46b84b9644eb8",
-        "size": 609649
-      }
-    },
-    {
-      "id": "monk",
-      "name": "MONK-1",
-      "maker": "Charles Vestal",
-      "home": "https://github.com/charlesvestal/fm1-monk/tree/v0.10",
-      "model": "FM-1",
-      "version": "0.10",
-      "date": "2026-11-05",
-      "beta": true,
-      "identity": "FM-1_45001000",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/charlesvestal/fm1-monk/releases/download/v0.10/monk-0.10.fwsc",
-        "sha256": "60b4f16be48fc3c088b626b8a5403620de2377941cc96c570c5d886eaa1165c5",
-        "size": 609659
-      }
-    },
-    {
       "id": "mono2k",
       "name": "MONO2K",
       "maker": "Iñigo Hernandez",
@@ -4799,68 +2820,6 @@
       }
     },
     {
-      "id": "monohull",
-      "name": "Monohull",
-      "maker": "Mark White",
-      "home": "https://github.com/markterm/monohull/tree/v0.2.0",
-      "model": "FM-1",
-      "version": "0.2.0",
-      "date": "2026-10-25",
-      "beta": true,
-      "identity": "FM-1_928",
-      "layout": "015",
-      "chip": "old",
-      "base": [
-        "dinghy"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/markterm/monohull/releases/download/v0.2.0/monohull.fwsc",
-        "sha256": "6ed6e01d76066f1e7cefae7b528822de89d62b77ca2e7470d7ce81ee0570a83c",
-        "size": 610086
-      }
-    },
-    {
-      "id": "monsun",
-      "name": "MONSUN",
-      "maker": "swtdr34mz",
-      "home": "https://github.com/swtdr34mz-afk/MONSUN/tree/v0.2.3",
-      "model": "FM-1",
-      "version": "0.2.3",
-      "date": "2026-11-26",
-      "beta": true,
-      "identity": "FM-1_591000203",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/swtdr34mz-afk/MONSUN/releases/download/v0.2.3/monsun-0.2.3.fwsc",
-        "sha256": "7b86cea868f35c344c2805fa5e01d296dc0cdba6830a0c0b6c8c773331d9ab64",
-        "size": 616231
-      }
-    },
-    {
-      "id": "mope1",
-      "name": "MOPE-1",
-      "maker": "slothpallas",
-      "home": "https://github.com/slothpallas/mope-1/tree/v0.5.0",
-      "model": "FM-1",
-      "version": "0.5.0",
-      "date": "2026-11-21",
-      "beta": true,
-      "identity": "FM-1_6673000500",
-      "layout": "015",
-      "chip": "old",
-      "base": [],
-      "licence": "GPL-3.0-only",
-      "download": {
-        "url": "https://github.com/slothpallas/mope-1/releases/download/v0.5.0/mope-0.5.0.fwsc",
-        "sha256": "fe51bcf00364b86b4fea8f23f602b7213f16df1a079d6e5de3b09ae25670520e",
-        "size": 609657
-      }
-    },
-    {
       "id": "morpheus",
       "name": "MORPHEUS",
       "maker": "Ben Badio",
@@ -4877,26 +2836,6 @@
       ],
       "licence": "GPL-3.0",
       "link": "https://benbadio.github.io/morpheus-fm1/"
-    },
-    {
-      "id": "morse",
-      "name": "MORSE",
-      "maker": "Da-Wei Lee",
-      "home": "https://github.com/daviddwlee84/fm1-morse/tree/v0.8",
-      "model": "FM-1",
-      "version": "0.8",
-      "date": "2026-11-18",
-      "beta": true,
-      "identity": "FM-1_41000800",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/daviddwlee84/fm1-morse/releases/download/v0.8/morse-0.8.fwsc",
-        "sha256": "76b0c2a02927fb88cec2f51a557a4e392b23210e4bbd93e5ba29c48a26bd92d5",
-        "size": 616003
-      }
     },
     {
       "id": "moss1",
@@ -4959,26 +2898,6 @@
       }
     },
     {
-      "id": "mumble",
-      "name": "Mumble",
-      "maker": "Kiryl Dziamura",
-      "home": "https://github.com/kdziamura/fm1-mumble/tree/v0.1.1",
-      "model": "FM-1",
-      "version": "0.1.1",
-      "date": "2026-11-23",
-      "beta": true,
-      "identity": "FM-1_68000101",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/kdziamura/fm1-mumble/releases/download/v0.1.1/mumble-0.1.1.fwsc",
-        "sha256": "38c29f20241ca4030f2e88062780c05fbf54c944d696e10de3a891571e5154a1",
-        "size": 616059
-      }
-    },
-    {
       "id": "mutable",
       "name": "Mutable Dreams",
       "maker": "Kid Bunka",
@@ -5018,26 +2937,6 @@
         "url": "https://github.com/bk40-home/M-vance/releases/download/v2.8.1/mvance-2.8.1.fwsc",
         "sha256": "22e4301d0322aa9399215fc8d57819316eba51208304bba3f48b5258c2077d6e",
         "size": 612366
-      }
-    },
-    {
-      "id": "mvaneyard",
-      "name": "mvane yard",
-      "maker": "Enkerli",
-      "home": "https://github.com/Enkerli/mvane-yard/tree/v0.17.1",
-      "model": "FM-1",
-      "version": "0.17.1",
-      "date": "2026-11-30",
-      "beta": true,
-      "identity": "FM-1_53001701",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/Enkerli/mvane-yard/releases/download/v0.17.1/mvane-yard-0.17.1.fwsc",
-        "sha256": "c96135e7ce6881bc758cb343f0c5050c82877794a626a5915ab4125220e32422",
-        "size": 616059
       }
     },
     {
@@ -5181,84 +3080,6 @@
       }
     },
     {
-      "id": "nccnovationcircuitcompan",
-      "name": "NCC – Novation Circuit Companion",
-      "maker": "Fenderberg",
-      "home": "https://github.com/fenderberg/fm1-nc-companion/tree/v0.7",
-      "model": "FM-1",
-      "version": "0.7",
-      "date": "2026-11-15",
-      "beta": true,
-      "identity": "FM-1_707",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/fenderberg/fm1-nc-companion/releases/download/v0.7/ncc-0.7.fwsc",
-        "sha256": "d71b14e9dc066033b0646a2e8fff3722d98e1185cc40cf4a262183ffab04c3ca",
-        "size": 610090
-      }
-    },
-    {
-      "id": "neon",
-      "name": "NEON",
-      "maker": "Neon Summers",
-      "home": "https://github.com/LotionOnTheSkin/NEON/tree/v0.2",
-      "model": "FM-1",
-      "version": "0.2",
-      "date": "2026-11-20",
-      "beta": true,
-      "identity": "FM-1_1984",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/LotionOnTheSkin/NEON/releases/download/v0.2/neon.fwsc",
-        "sha256": "a30381a604742f4404e492cdd657dc0e84b5ab70911e1fbe209e2869280b40f1",
-        "size": 610286
-      }
-    },
-    {
-      "id": "niagara",
-      "name": "Niagara Drift",
-      "maker": "Evan Yerburgh",
-      "home": "https://github.com/evanyerburgh/niagara-drift/tree/v0.4",
-      "model": "FM-1",
-      "version": "0.4",
-      "date": "2026-12-01",
-      "beta": true,
-      "identity": "FM-1_8000400",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/evanyerburgh/niagara-drift/releases/download/v0.4/niagara-drift-0.4.fwsc",
-        "sha256": "f57524c683e9e0f18e64ac838713bbb796485c0abe83be8f52e1617ec5ce0c2a",
-        "size": 609781
-      }
-    },
-    {
-      "id": "nmsfm",
-      "name": "No Man Sky FM",
-      "maker": "Hericdk",
-      "home": "https://github.com/hericdk/nomanskyFM/tree/main",
-      "model": "FM-1",
-      "version": "0.9",
-      "date": "2026-11-02",
-      "beta": true,
-      "identity": "FM-1_900",
-      "layout": null,
-      "chip": "old",
-      "base": [
-        "sloop"
-      ],
-      "licence": "GPL-3.0",
-      "link": "https://hericdk.github.io/nomanskyFM/"
-    },
-    {
       "id": "noeulim",
       "name": "Noeulim",
       "maker": "Uendeligh",
@@ -5383,46 +3204,6 @@
       }
     },
     {
-      "id": "obssynthfm1",
-      "name": "ObsSynth FM-1",
-      "maker": "Orian Beltrame",
-      "home": "https://github.com/orianbsilva/obssynth-fm1/tree/v0.2.0",
-      "model": "FM-1",
-      "version": "0.2.0",
-      "date": "2026-11-15",
-      "beta": true,
-      "identity": "FM-1_627010",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/orianbsilva/obssynth-fm1/releases/download/v0.2.0/obssynth-fm1-0.2.0.fwsc",
-        "sha256": "8af5e97d10e766172601bae9e12f0fcc014db200ccd36ef1cc696fb75cf0b4da",
-        "size": 609649
-      }
-    },
-    {
-      "id": "offworld",
-      "name": "OFFWORLD",
-      "maker": "swtdr34mz",
-      "home": "https://github.com/swtdr34mz-afk/OFFWORLD/tree/v0.5.0",
-      "model": "FM-1",
-      "version": "0.5.0",
-      "date": "2026-11-26",
-      "beta": true,
-      "identity": "FM-1_575000500",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/swtdr34mz-afk/OFFWORLD/releases/download/v0.5.0/offworld-0.5.0.fwsc",
-        "sha256": "b77cd47f7e9be77c610630c94e1890b1bd38956c5a013684111182b3d8034bde",
-        "size": 616059
-      }
-    },
-    {
       "id": "ogsynth",
       "name": "OG Synth",
       "maker": "Mike Johnson Beats",
@@ -5480,26 +3261,6 @@
         "url": "https://github.com/bertrandhustle2/skiff/releases/download/v1.2.3/opdream-1.2.3.fwsc",
         "sha256": "f151cc93d99b318a55265a878ea389f5e05e78b5fb88581cbf63cbd1cf33b128",
         "size": 610438
-      }
-    },
-    {
-      "id": "openvalive",
-      "name": "OpenVALive",
-      "maker": "Tom-Rfid",
-      "home": "https://github.com/Tom-Rfid/OpenVALive_FM-1/tree/v0.1.1",
-      "model": "FM-1",
-      "version": "0.1.1",
-      "date": "2026-11-27",
-      "beta": true,
-      "identity": "FM-1_023",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MIT",
-      "download": {
-        "url": "https://github.com/Tom-Rfid/OpenVALive_FM-1/releases/download/v0.1.1/openvalive-fm1-0.1.1.fwsc",
-        "sha256": "a09380fcaf0d0b87a4098b5de56ab0de9bf04c7b26b0ad4529d80cdab8b6ddd3",
-        "size": 616816
       }
     },
     {
@@ -5689,48 +3450,6 @@
       }
     },
     {
-      "id": "petal",
-      "name": "PETAL",
-      "maker": "Christian Lunn",
-      "home": "https://github.com/killerboof/petal-fm1/tree/v0.4.7",
-      "model": "FM-1",
-      "version": "0.4.7",
-      "date": "2026-12-01",
-      "beta": true,
-      "identity": "FM-1_27000407",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/killerboof/petal-fm1/releases/download/v0.4.7/petal-0.4.7.fwsc",
-        "sha256": "97330aff274b740243f1308d0e446786229f04b119e495b141a1347a1ab10d16",
-        "size": 614938
-      }
-    },
-    {
-      "id": "pigeon",
-      "name": "PIGEON",
-      "maker": "The Shrimp Blimp",
-      "home": "https://github.com/TheShrimpBlimp/pigeon/tree/v0.5.0-beta.1",
-      "model": "FM-1",
-      "version": "0.5.0-beta.1",
-      "date": "2026-10-21",
-      "beta": true,
-      "identity": "FM-1_900",
-      "layout": "015",
-      "chip": "old",
-      "base": [
-        "felucca"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/TheShrimpBlimp/pigeon/releases/download/v0.5.0-beta.1/pigeon-0.5.0-beta.1.fwsc",
-        "sha256": "a6cbb4fbd80baa38eb99400bb4bef5ddd5d4167024a8342189a07bc6b8861bed",
-        "size": 611106
-      }
-    },
-    {
       "id": "pingos1",
       "name": "PING OS-1",
       "maker": "PING AUDIO",
@@ -5773,86 +3492,6 @@
       }
     },
     {
-      "id": "playa",
-      "name": "PLAYA",
-      "maker": "JFS",
-      "home": "https://github.com/juan-ms2lab/playa/tree/playa-v0.1",
-      "model": "FM-1",
-      "version": "0.1",
-      "date": "2026-11-10",
-      "beta": true,
-      "identity": "FM-1_780",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/juan-ms2lab/playa/releases/download/playa-v0.1/playa-0.1.fwsc",
-        "sha256": "20bdbee984dde0e97dea8d6ff764b6144a0eaf7c111a339e02a67a8a302a5cce",
-        "size": 690163
-      }
-    },
-    {
-      "id": "plissken",
-      "name": "Plissken",
-      "maker": "OscarDad",
-      "home": "https://github.com/dustekin/plissken/tree/v0.32",
-      "model": "FM-1",
-      "version": "0.32",
-      "date": "2026-11-26",
-      "beta": true,
-      "identity": "FM-1_1981003200",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/dustekin/plissken/releases/download/v0.32/plissken-0.32.fwsc",
-        "sha256": "b8440ee6ac99fdef855e70b9ad238bc74853f6fe52930390a297d4138cac6137",
-        "size": 614938
-      }
-    },
-    {
-      "id": "pocketband",
-      "name": "Pocket Band",
-      "maker": "elpabl0",
-      "home": "https://github.com/elpabl0/pocketband/tree/v0.4",
-      "model": "FM-1",
-      "version": "0.4",
-      "date": "2026-11-11",
-      "beta": true,
-      "identity": "FM-1_722604",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/elpabl0/pocketband/releases/download/v0.4/pocketband.fwsc",
-        "sha256": "9d81e724daac58cf5885c9d43305b49593461798137092bf69ad90771a41176d",
-        "size": 610076
-      }
-    },
-    {
-      "id": "polly",
-      "name": "Polly",
-      "maker": "Charles Vestal",
-      "home": "https://github.com/charlesvestal/fm1-polly/tree/v0.6.5",
-      "model": "FM-1",
-      "version": "0.6.5",
-      "date": "2026-11-29",
-      "beta": true,
-      "identity": "FM-1_3000605",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/charlesvestal/fm1-polly/releases/download/v0.6.5/polly-0.6.5.fwsc",
-        "sha256": "10bdeb9fdb7800397167fd55d068b3e1b2ddbef6c6f4378628c1ea42b039a15b",
-        "size": 662036
-      }
-    },
-    {
       "id": "prophet67",
       "name": "PROBLEM 6",
       "maker": "swtdr34mz",
@@ -5871,22 +3510,6 @@
         "sha256": "9c03b434ca9714c3b3e9a1676d68e719879d738956c66995a2512ff587421398",
         "size": 616059
       }
-    },
-    {
-      "id": "ptfm",
-      "name": "PT/FM",
-      "maker": "hitosu",
-      "home": "https://github.com/hitosu/ptfm/tree/v0.26",
-      "model": "FM-1",
-      "version": "0.26",
-      "date": "2026-10-28",
-      "beta": true,
-      "identity": "FM-1_7101",
-      "layout": null,
-      "chip": "old",
-      "base": [],
-      "licence": "GPL-3.0",
-      "link": "https://hitosu.github.io/ptfm/"
     },
     {
       "id": "pulhra",
@@ -5924,26 +3547,6 @@
         "url": "https://github.com/drophlex/PULSAR-FM1/releases/download/v1.8.2-pz3/PULSAR-FM1.fwsc",
         "sha256": "863c2ad4e697d0a1a569ef1253e52ab950a9a15d08091fb97ccd07e0bbbfb45f",
         "size": 613607
-      }
-    },
-    {
-      "id": "purplemonkey",
-      "name": "PurpleMonkey",
-      "maker": "Quixotic7",
-      "home": "https://github.com/Quixotic7/PurpleMonkeyFM1/tree/v0.12",
-      "model": "FM-1",
-      "version": "0.12",
-      "date": "2026-11-08",
-      "beta": true,
-      "identity": "FM-1_927",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/Quixotic7/PurpleMonkeyFM1/releases/download/v0.12/purplemonkey-0.12.fwsc",
-        "sha256": "322701e7dd9d9a5226aa0dd3793411807a395b3b46f3f951e24ffaf76f6aecbc",
-        "size": 610163
       }
     },
     {
@@ -6011,26 +3614,6 @@
       }
     },
     {
-      "id": "quartz",
-      "name": "QUARTZ",
-      "maker": "f0nski",
-      "home": "https://github.com/F0nski/quartz/tree/v0.11",
-      "model": "FM-1",
-      "version": "0.11",
-      "date": "2026-11-26",
-      "beta": true,
-      "identity": "FM-1_98001100",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/F0nski/quartz/releases/download/v0.11/quartz-0.11.fwsc",
-        "sha256": "3ca02f5a95967c46b16e6c0f9d3d3539307f8e0f575969356bafe0e8c432ffd2",
-        "size": 614938
-      }
-    },
-    {
       "id": "rainbow",
       "name": "Rainbow Mode",
       "maker": "joshbartlettband-web",
@@ -6045,26 +3628,6 @@
       "base": [],
       "licence": "GPL-3.0",
       "link": "https://joshbartlettband-web.github.io/felucca-rainbow/"
-    },
-    {
-      "id": "rakt",
-      "name": "RAKT",
-      "maker": "Chase DeAnda",
-      "home": "https://github.com/chasedeanda/rakt-fm1/tree/v0.1.8",
-      "model": "FM-1",
-      "version": "0.1.8",
-      "date": "2026-11-13",
-      "beta": true,
-      "identity": "FM-1_57258001",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/chasedeanda/rakt-fm1/releases/download/v0.1.8/rakt-0.1.8.fwsc",
-        "sha256": "8a7bbb7133b6d3e2a2cc48aaa2bf250bcca9e40e899c39724a1183aa61ef4b57",
-        "size": 610401
-      }
     },
     {
       "id": "rambeaver",
@@ -6147,28 +3710,6 @@
       }
     },
     {
-      "id": "rdpno",
-      "name": "RDPNO",
-      "maker": "R-Jeb",
-      "home": "https://github.com/R-Jeb/rdpno-fm1/tree/v0.3.3",
-      "model": "FM-1",
-      "version": "0.3.3",
-      "date": "2026-11-23",
-      "beta": true,
-      "identity": "FM-1_973000303",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "dinghy"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/R-Jeb/rdpno-fm1/releases/download/v0.3.3/rdpno-0.3.3.fwsc",
-        "sha256": "027b012336afd35d65aeb1dc6f8acaf4e8aba17e08f66d6cb9d0e8aea1e576a4",
-        "size": 612293
-      }
-    },
-    {
       "id": "reel1",
       "name": "REEL-1",
       "maker": "Ruben Bass",
@@ -6185,26 +3726,6 @@
       "download": {
         "url": "https://github.com/rubenbass/fm1-reel1/releases/download/v5.0/reel-5.0.fwsc",
         "sha256": "c39453609c7e944c1f9d92677fe57492f046d2c08efe1e8a1c8a194aefe3f8bb",
-        "size": 614938
-      }
-    },
-    {
-      "id": "remotefm1",
-      "name": "RemoteFM1",
-      "maker": "Quixotic7",
-      "home": "https://github.com/Quixotic7/RemoteFM1/tree/v0.4.0",
-      "model": "FM-1",
-      "version": "0.4.0",
-      "date": "2026-11-20",
-      "beta": true,
-      "identity": "FM-1_72000400",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/Quixotic7/RemoteFM1/releases/download/v0.4.0/remote-0.4.0.fwsc",
-        "sha256": "27e4e4e523098c2480391636572e047f9076b96a91c77f4998a83b94bee67cbe",
         "size": 614938
       }
     },
@@ -6229,28 +3750,6 @@
       }
     },
     {
-      "id": "rhythmer",
-      "name": "Rhythmer",
-      "maker": "Jazzy Rhythmer",
-      "home": "https://github.com/JazzyRhythmer/Rhythmer/tree/v0.1.1-beta3",
-      "model": "FM-1",
-      "version": "0.1.1-beta3",
-      "date": "2026-11-07",
-      "beta": true,
-      "identity": "FM-1_748005",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "jiant"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/jazzyrhythmer/rhythmer/releases/download/v0.1.1-beta3/Rhythmer-v0.1.1-beta3.fwsc",
-        "sha256": "8b9d4af568135e76465ca73d20c9e544753babc1dcac60f7a0f76ebd6fa2feb1",
-        "size": 828061
-      }
-    },
-    {
       "id": "rhytmsec1",
       "name": "RHYTM-SEC-1",
       "maker": "James Hampshire",
@@ -6271,26 +3770,6 @@
         "url": "https://github.com/hamperj/rhytm-sec-1/releases/download/v1.4.3/rhytm-sec-1-1.4.3.fwsc",
         "sha256": "4e176eb726d8da5b0a943865ccc1dc991b198e255acfe88596a597b2157f6c50",
         "size": 610181
-      }
-    },
-    {
-      "id": "ruido",
-      "name": "Ruido",
-      "maker": "Miguel Hernández Domenech",
-      "home": "https://github.com/miguelhd/ruido/tree/v0.8.2",
-      "model": "FM-1",
-      "version": "0.8.2",
-      "date": "2026-12-01",
-      "beta": true,
-      "identity": "FM-1_312",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/miguelhd/ruido/releases/download/v0.8.2/ruido.fwsc",
-        "sha256": "c10b07aa31730b6bdbda5c3967e2d251b559f1624ea3a8e33ea3e785d944ee38",
-        "size": 614310
       }
     },
     {
@@ -6336,26 +3815,6 @@
       }
     },
     {
-      "id": "salt",
-      "name": "Felucca [Salt]",
-      "maker": "Chance Roth (ChanceTheMaker)",
-      "home": "https://github.com/ChanceTheMaker/Felucca/tree/v0.9-salt14",
-      "model": "FM-1",
-      "version": "0.9-salt14",
-      "date": "2026-10-05",
-      "beta": true,
-      "identity": "FM-1_909",
-      "layout": "015",
-      "chip": "old",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/ChanceTheMaker/Felucca/releases/download/v0.9-salt14/felucca-0.9-salt14.fwsc",
-        "sha256": "efb516a7131d12eb5c008ff9af5a380d07e82eb1040bd03990f28d1233417e28",
-        "size": 609662
-      }
-    },
-    {
       "id": "samsara",
       "name": "SAMSARA",
       "maker": "Tomorrow's Man",
@@ -6395,88 +3854,6 @@
         "url": "https://github.com/delirioux/sardine/releases/download/v1.0.6/sardine-1.0.6-fd7e915.fwsc",
         "sha256": "16c29ab754b1850e9c941262e103c5a1030da74a571507fbac59fefc8a27565b",
         "size": 610286
-      }
-    },
-    {
-      "id": "satie1",
-      "name": "SATIE-1",
-      "maker": "OCKM Studio",
-      "home": "https://github.com/OCKM-STUDIO/SATIE-1/tree/v0.1.3-beta",
-      "model": "FM-1",
-      "version": "0.1.3-beta",
-      "date": "2026-11-10",
-      "beta": true,
-      "identity": "FM-1_9980100",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/OCKM-STUDIO/SATIE-1/releases/download/v0.1.3-beta/satie-1-0.1.3-beta.fwsc",
-        "sha256": "1714f65080b5f3adef44afa84b3287b2a06f2e3299d8f709b0d5fff0f6cc1d46",
-        "size": 610732
-      }
-    },
-    {
-      "id": "scintilla",
-      "name": "Scintilla",
-      "maker": "Joakim Eriksson",
-      "home": "https://github.com/joakimeriksson/scintilla-fm1/tree/v0.3.3",
-      "model": "FM-1",
-      "version": "0.3.3",
-      "date": "2026-11-25",
-      "beta": true,
-      "identity": "FM-1_96300303",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "dinghy"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/joakimeriksson/scintilla-fm1/releases/download/v0.3.3/scintilla-0.3.3.fwsc",
-        "sha256": "43454d6763e3f1726a76d157ab962014f7d1a13c494aa194b3c159b671d32aa9",
-        "size": 610131
-      }
-    },
-    {
-      "id": "seamonsterchoir",
-      "name": "Seamonster Choir",
-      "maker": "Gabor Varga",
-      "home": "https://github.com/cofab-apps/abyss-1/tree/v2.7.2-beta",
-      "model": "FM-1",
-      "version": "2.7.2-beta",
-      "date": "2026-11-30",
-      "beta": true,
-      "identity": "FM-1_85020702",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/cofab-apps/abyss-1/releases/download/v2.7.2-beta/seamonster-choir-2.7.2.fwsc",
-        "sha256": "251a210078ed1586b6bb91664b5d106a533e4a85796d0a1b62b97d13a8abc955",
-        "size": 858216
-      }
-    },
-    {
-      "id": "sebastian",
-      "name": "SEBASTIAN",
-      "maker": "Bradbury Apartments Instruments",
-      "home": "https://github.com/Choom-engineering/JFM-SEBASTIAN/tree/v0.4.5",
-      "model": "FM-1",
-      "version": "0.4.5",
-      "date": "2026-12-01",
-      "beta": true,
-      "identity": "FM-1_57000405",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MIT",
-      "download": {
-        "url": "https://github.com/Choom-engineering/JFM-SEBASTIAN/releases/download/v0.4.5/sebastian-0.4.5.fwsc",
-        "sha256": "59ec084986da53f49563e8c483ec9d63eedcfd1f494e8e11f7a3ab491448d61f",
-        "size": 616816
       }
     },
     {
@@ -6646,26 +4023,6 @@
       }
     },
     {
-      "id": "sixmachines",
-      "name": "SIX MACHINES",
-      "maker": "swtdr34mz",
-      "home": "https://github.com/swtdr34mz-afk/SIX_MACHINES/tree/v0.1.9",
-      "model": "FM-1",
-      "version": "0.1.9",
-      "date": "2026-12-01",
-      "beta": true,
-      "identity": "FM-1_574000109",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/swtdr34mz-afk/SIX_MACHINES/releases/download/v0.1.9/sixmachines-0.1.9.fwsc",
-        "sha256": "720e65f4a170d301971dd44c2b12e32e264e140d57987519221472678d64f4b7",
-        "size": 616059
-      }
-    },
-    {
       "id": "skiff",
       "name": "Skiff",
       "maker": "illuminus5",
@@ -6708,26 +4065,6 @@
       }
     },
     {
-      "id": "sloopbanks",
-      "name": "SLOOP DX7 Banks",
-      "maker": "majnikool",
-      "home": "https://github.com/majnikool/sloop-fm1/tree/v2.5-b28-test",
-      "model": "FM-1",
-      "version": "2.5-b28-test",
-      "date": "2026-10-09",
-      "beta": true,
-      "identity": "FM-1_925",
-      "layout": "015",
-      "chip": "old",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/majnikool/sloop-fm1/releases/download/v2.5-b28-test/sloop-2.5-b28.fwsc",
-        "sha256": "a54e9d815db8502565023b11977f83da2fa9bcbdf824ee64ec67d81d601e4cd3",
-        "size": 610019
-      }
-    },
-    {
       "id": "sloopdub",
       "name": "sloop-DUB",
       "maker": "altessproduction",
@@ -6765,26 +4102,6 @@
         "url": "https://github.com/zvenson/dxsloop/releases/download/v4.0.2/felucca-4.0.2.fwsc",
         "sha256": "286ef5db0b3c683b6a4994cce921d467a338b904b82fe34a94a200eadf48fc16",
         "size": 610154
-      }
-    },
-    {
-      "id": "sm87",
-      "name": "sm-87",
-      "maker": "Roger Klaveness",
-      "home": "https://github.com/rogerkl/sm-87/tree/v0.1.5",
-      "model": "FM-1",
-      "version": "0.1.5",
-      "date": "2026-12-03",
-      "beta": true,
-      "identity": "FM-1_87000105",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/rogerkl/sm-87/releases/download/v0.1.5/sm87-0.1.5.fwsc",
-        "sha256": "f0c33d0acdd854ade77a440050099be41776bca27f01b9dd304351d657db1e02",
-        "size": 616816
       }
     },
     {
@@ -6852,26 +4169,6 @@
       }
     },
     {
-      "id": "spellbox",
-      "name": "SPELLBOX",
-      "maker": "Philippe Jaccoud",
-      "home": "https://github.com/pjac1810/spellbox/tree/v0.3",
-      "model": "FM-1",
-      "version": "0.3",
-      "date": "2026-10-28",
-      "beta": true,
-      "identity": "FM-1_573",
-      "layout": "015",
-      "chip": "old",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/pjac1810/spellbox/releases/download/v0.3/spellbox-0.3.fwsc",
-        "sha256": "b4b3f5ca96c4f7f5971586e9ada95cc343d789a8d4b3761b832c39f0920a4c05",
-        "size": 610110
-      }
-    },
-    {
       "id": "splitmilk",
       "name": "SPLITMILK",
       "maker": "MammothCheese",
@@ -6891,46 +4188,6 @@
         "url": "https://github.com/MammothCheese/SPLITMILK/releases/download/v1.0/splitmilk-1.0.fwsc",
         "sha256": "e8a02e0c174f466e8ad8f987a764d0caa2836f8a97c9ccb465e6c5054a68a22c",
         "size": 612236
-      }
-    },
-    {
-      "id": "sq80",
-      "name": "SQ-80",
-      "maker": "Leonardo Lopez Chavira",
-      "home": "https://github.com/leonardolopezchavira/sq80-fm1/tree/buffer128-test",
-      "model": "FM-1",
-      "version": "128-test",
-      "date": "2026-11-24",
-      "beta": true,
-      "identity": "FM-1_80001490",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MIT",
-      "download": {
-        "url": "https://github.com/leonardolopezchavira/sq80-fm1/releases/download/buffer128-test/sq80-0.14.90.fwsc",
-        "sha256": "fdb5880e611eb7107b03e800865a95b6e22d5b1e7bae5f05c62096517c188b28",
-        "size": 614938
-      }
-    },
-    {
-      "id": "stack",
-      "name": "STACK",
-      "maker": "Maker Hip (Hippie Maker)",
-      "home": "https://github.com/perawoga2-coder/stack/tree/v4.22-beta",
-      "model": "FM-1",
-      "version": "4.22-beta",
-      "date": "2026-12-02",
-      "beta": true,
-      "identity": "FM-1_34042200",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/perawoga2-coder/stack/releases/download/v4.22-beta/stack-4.22-beta.fwsc",
-        "sha256": "ed1e9170cd1a5250f952986be02f24c7264630d55c3516dfaa6cfeeb210aa9e9",
-        "size": 616231
       }
     },
     {
@@ -6954,26 +4211,6 @@
       }
     },
     {
-      "id": "strangersynth",
-      "name": "STRANGER SYNTH",
-      "maker": "swtdr34mz",
-      "home": "https://github.com/swtdr34mz-afk/STRANGER_SYNTH/tree/v0.9.0",
-      "model": "FM-1",
-      "version": "0.9.0",
-      "date": "2026-11-26",
-      "beta": true,
-      "identity": "FM-1_576000900",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/swtdr34mz-afk/STRANGER_SYNTH/releases/download/v0.9.0/stranger_synth-0.9.0.fwsc",
-        "sha256": "168c3de88e66c1e32d6427edcfec73ec65deadcae3ab0696c9eecf498d72e831",
-        "size": 616059
-      }
-    },
-    {
       "id": "sy1",
       "name": "SY1",
       "maker": "Fenderberg",
@@ -6991,26 +4228,6 @@
         "url": "https://github.com/fenderberg/fm1-sy1/releases/download/v1.0.0/sy1-1.0.0.fwsc",
         "sha256": "8a067ea3fb728775ec1e18c12132962fe4629c8f195e2243992852ff3c791a1f",
         "size": 616003
-      }
-    },
-    {
-      "id": "tack",
-      "name": "Tack",
-      "maker": "oikoaudio",
-      "home": "https://github.com/oikoaudio/tack/tree/v0.15.0",
-      "model": "FM-1",
-      "version": "0.15.0",
-      "date": "2026-11-14",
-      "beta": true,
-      "identity": "FM-1_75001500",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/oikoaudio/tack/releases/download/v0.15.0/tack-0.15.0.fwsc",
-        "sha256": "59a2ec8f4f6bdd68c4128db430fdef632e4818ff1d6196a2da284b8dba8042a0",
-        "size": 611496
       }
     },
     {
@@ -7132,28 +4349,6 @@
       }
     },
     {
-      "id": "textura",
-      "name": "Textura",
-      "maker": "Leonardo Mirabal",
-      "home": "https://github.com/leonardoMirabal/textura/tree/textura-v0.3.1",
-      "model": "FM-1",
-      "version": "0.3.1",
-      "date": "2026-11-25",
-      "beta": true,
-      "identity": "FM-1_959",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "dinghy"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/leonardoMirabal/textura/releases/download/textura-v0.3.1/textura-app-0.3.1.fwsc",
-        "sha256": "4494138017928b19767c977c955e0e8e9f5903d6ac54ba601f18fe1256e3cb10",
-        "size": 612224
-      }
-    },
-    {
       "id": "tonitor",
       "name": "Tonitor",
       "maker": "Nuno Zimas",
@@ -7188,24 +4383,6 @@
         "sha256": "03806aa55c06f2fa973bbb181dd2837f4345dbe7e00aa2d99a213a8e0a4850d8",
         "size": 610118
       }
-    },
-    {
-      "id": "tribe",
-      "name": "TRIBE",
-      "maker": "apiel",
-      "home": "https://github.com/apiel/fm1-tribe/tree/main",
-      "model": "FM-1",
-      "version": "0.3-beta",
-      "date": "2026-10-22",
-      "beta": true,
-      "identity": "FM-1_9000300",
-      "layout": null,
-      "chip": "old",
-      "base": [
-        "x0x"
-      ],
-      "licence": "GPL-3.0",
-      "link": "https://apiel.github.io/fm1-tribe/"
     },
     {
       "id": "trumpagotchi",
@@ -7246,46 +4423,6 @@
       "link": "https://delirioux.github.io/tuna/"
     },
     {
-      "id": "u0u",
-      "name": "U0U",
-      "maker": "@Y_oulisse",
-      "home": "https://github.com/youlisse/U0U/tree/v0.4",
-      "model": "FM-1",
-      "version": "0.4",
-      "date": "2026-11-20",
-      "beta": true,
-      "identity": "FM-1_2100004",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/youlisse/U0U/releases/download/v0.4/u0u-0.4.fwsc",
-        "sha256": "be27b471ac6bfdce005e012886b546fca1c6554d8a72fbbe181fc66e8e848d30",
-        "size": 610286
-      }
-    },
-    {
-      "id": "unholy",
-      "name": "Unholy Union",
-      "maker": "actuallysparky",
-      "home": "https://github.com/actuallysparky/FM-1-Unholy-Union-generative-drone-firmware/tree/v0.2.3",
-      "model": "FM-1",
-      "version": "0.2.3",
-      "date": "2026-10-13",
-      "beta": true,
-      "identity": "FM-1_80023",
-      "layout": "015",
-      "chip": "old",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/actuallysparky/FM-1-Unholy-Union-generative-drone-firmware/releases/download/v0.2.3/unholyunion-permutation-0.2.3.fwsc",
-        "sha256": "025bec05d71da1b106ecb05d52e165ea6592812e92209cfe2626278047f7abba",
-        "size": 610567
-      }
-    },
-    {
       "id": "valle",
       "name": "Vallée",
       "maker": "tammygucci",
@@ -7306,42 +4443,6 @@
       }
     },
     {
-      "id": "vector37",
-      "name": "Vector37",
-      "maker": "genkigenki",
-      "home": "https://github.com/genkigenki/Vector37",
-      "model": "FM-1",
-      "version": "0.3.2",
-      "date": "2026-11-13",
-      "beta": true,
-      "identity": "FM-1_700",
-      "layout": null,
-      "chip": "old",
-      "base": [],
-      "licence": "GPL-3.0",
-      "link": "https://github.com/genkigenki/Vector37"
-    },
-    {
-      "id": "veffbox",
-      "name": "Veffbox",
-      "maker": "Veff",
-      "home": "https://github.com/galfaroth/veffbox/tree/v0.11.0",
-      "model": "FM-1",
-      "version": "0.11.0",
-      "date": "2026-11-13",
-      "beta": true,
-      "identity": "FM-1_62000100",
-      "layout": "015",
-      "chip": "old",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/galfaroth/veffbox/releases/download/v0.11.0/veffbox-0.11.0.fwsc",
-        "sha256": "ef6fab94b8988ee3ef7b14d78c2b3af289758d76b0ff1850bb56f3ca50d40cf9",
-        "size": 609649
-      }
-    },
-    {
       "id": "vesper",
       "name": "VESPER",
       "maker": "Fat Cat Studios",
@@ -7356,28 +4457,6 @@
       "base": [],
       "licence": null,
       "link": "https://github.com/fatcatstudios-hub/vesper-fm1/releases/tag/vesper-2.0.2"
-    },
-    {
-      "id": "vibe-link",
-      "name": "VIBE FM Link",
-      "maker": "zvenson",
-      "home": "https://github.com/zvenson/vibe-link/tree/v0.4",
-      "model": "FM-1",
-      "version": "0.4",
-      "date": "2026-11-07",
-      "beta": true,
-      "identity": "FM-1_9844",
-      "layout": "015",
-      "chip": "new",
-      "base": [
-        "dinghy"
-      ],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/zvenson/vibe-link/releases/download/v0.4/vibe-fm-link-0.4.fwsc",
-        "sha256": "c5eb6fc07ec601650cc08f4c57c50374bf70844a38495f59b508864283f26733",
-        "size": 612229
-      }
     },
     {
       "id": "viber",
@@ -7420,46 +4499,6 @@
         "url": "https://github.com/jazzfolderPARLA/VintageS/releases/download/vm-1.37.4/VintageM-1.37.4.fwsc",
         "sha256": "b55767a2c17df962b9775cbdcb4b6a2c93fad0757d0b1f780687a704160ca49b",
         "size": 610549
-      }
-    },
-    {
-      "id": "vizardfm",
-      "name": "VizardFM",
-      "maker": "Hadrien Jouet",
-      "home": "https://github.com/grownseed/vizardfm/tree/v0.4.8",
-      "model": "FM-1",
-      "version": "0.4.8",
-      "date": "2026-12-02",
-      "beta": true,
-      "identity": "FM-1_5891",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "MPL-2.0",
-      "download": {
-        "url": "https://github.com/grownseed/vizardfm/releases/download/v0.4.8/vizard-v0.4.8.fwsc",
-        "sha256": "36ba986466f182a73790b781e285363d1f04d34f495823272169f0a37840eed0",
-        "size": 616708
-      }
-    },
-    {
-      "id": "vnl1",
-      "name": "VNL-1",
-      "maker": "pianomansam",
-      "home": "https://github.com/pianomansam/fm1-vnl/tree/v0.9.2",
-      "model": "FM-1",
-      "version": "0.9.2",
-      "date": "2026-11-15",
-      "beta": true,
-      "identity": "FM-1_22000902",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/pianomansam/fm1-vnl/releases/download/v0.9.2/vnl-1-0.9.2.fwsc",
-        "sha256": "1f065557fe696da781606e3428d535b7dcd37fdf02ce5577713534c3360f0232",
-        "size": 614938
       }
     },
     {
@@ -7525,24 +4564,6 @@
         "sha256": "e9529deb7ff626ee64b08fe06a550e39cd2a99c3cc1697bfcb65828f030cf22d",
         "size": 609849
       }
-    },
-    {
-      "id": "winampfm",
-      "name": "winampFM Synth",
-      "maker": "Hericdk",
-      "home": "https://github.com/hericdk/winampFM/tree/v0.12",
-      "model": "FM-1",
-      "version": "0.12",
-      "date": "2026-10-14",
-      "beta": true,
-      "identity": "FM-1_900",
-      "layout": null,
-      "chip": "old",
-      "base": [
-        "sloop"
-      ],
-      "licence": "GPL-3.0",
-      "link": "https://hericdk.github.io/winampFM/"
     },
     {
       "id": "x0x",
@@ -7624,26 +4645,6 @@
         "url": "https://github.com/KotMorderca/XMOD/releases/download/v1.2.1/xmod.fwsc",
         "sha256": "2593ee154634ce948cf86136895956f5d8bef01f2ea879b9ca29db8bc2c28434",
         "size": 610313
-      }
-    },
-    {
-      "id": "yehnah",
-      "name": "Yehnah",
-      "maker": "Mello-D",
-      "home": "https://github.com/Mello-D/yehnah/tree/v0.1.0",
-      "model": "FM-1",
-      "version": "0.1.0",
-      "date": "2026-11-16",
-      "beta": true,
-      "identity": "FM-1_069",
-      "layout": "015",
-      "chip": "new",
-      "base": [],
-      "licence": "GPL-3.0",
-      "download": {
-        "url": "https://github.com/Mello-D/yehnah/releases/download/v0.1.0/yehnah-0.1.0.fwsc",
-        "sha256": "75cc1017137ca62dcccdac25011f11df049cbc8dca27a3b676639875ae38425a",
-        "size": 701460
       }
     },
     {

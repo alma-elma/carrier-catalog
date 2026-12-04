@@ -220,15 +220,26 @@ def app_files_ok(flash, key=CHIP_KEY):
     return True
 
 
+def regions(flash, key=CHIP_KEY):
+    """{name: address} of the flash regions in the app area's table."""
+    return {e["name"]: e["address"] for e in app_table(flash, key) if e["attribute"] in (0x12, 0x92)}
+
+
+# The regions that layout_of reads, at their address in each layout.
+STANDARD_REGIONS = {
+    "015": {"VM": 0x93000, "BTIF": 0xE9000, "USR": 0xEA000},
+    "016": {"VM": 0xBA000, "SEQ64": 0xDA000, "BTIF": 0xEC000},
+}
+
+
 def layout_of(flash, key=CHIP_KEY):
     """'015' or '016' for the two FM-1 layouts, else None.
 
     The same test as the FM-1 layout evidence in Carrier's FlashAnalysis, so
-    the catalog agrees with the app. A few firmwares pass the 015 test with
-    VM at another address. Carrier compares the full region lists before an
-    install, so it still warns about those."""
-    regions = {e["name"]: e["address"] for e in app_table(flash, key) if e["attribute"] in (0x12, 0x92)}
-    vm, btif, usr, seq = regions.get("VM"), regions.get("BTIF"), regions.get("USR"), regions.get("SEQ64")
+    the catalog agrees with the app. The 015 test passes with VM at another
+    address. odd_regions finds those firmwares."""
+    r = regions(flash, key)
+    vm, btif, usr, seq = r.get("VM"), r.get("BTIF"), r.get("USR"), r.get("SEQ64")
     if (vm == 0x93000 or btif == 0xE9000) and usr == 0xEA000:
         return "015"
     if vm == 0xBA000 and seq == 0xDA000 and btif == 0xEC000:
@@ -236,14 +247,31 @@ def layout_of(flash, key=CHIP_KEY):
     return None
 
 
+def odd_regions(flash, layout, key=CHIP_KEY):
+    """The regions in STANDARD_REGIONS[layout] that are missing or at another
+    address, as text such as 'VM at 0x97000, not 0x93000'. Empty for a
+    standard layout and for layout None."""
+    if layout is None:
+        return []
+    r = regions(flash, key)
+    out = []
+    for name, want in STANDARD_REGIONS[layout].items():
+        if name not in r:
+            out.append(f"no {name} region")
+        elif r[name] != want:
+            out.append(f"{name} at 0x{r[name]:X}, not 0x{want:X}")
+    return out
+
+
 def check_package(raw):
-    """(identity, layout) of a package that Carrier can install. Raises if
-    the package fails a check."""
+    """(identity, layout, odd) of a package that Carrier can install. odd is
+    odd_regions for the layout. Raises if the package fails a check."""
     identity, files = parse_package(raw)
     flash = flash_image(files)
     if not app_files_ok(flash):
         raise CatalogError(f"{identity}: app files do not check out under chip key 0x{CHIP_KEY:04X}")
-    return identity, layout_of(flash)
+    layout = layout_of(flash)
+    return identity, layout, odd_regions(flash, layout)
 
 
 def identity_model(identity):
