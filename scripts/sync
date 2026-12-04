@@ -28,9 +28,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import catalog_lib as L  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CHANGES = ("Only FM-1 entries; some are left out or listed as a link only (see exclusions.json "
-           "and docs/schema.md); download URLs and flash layouts added; three entries not from "
-           "the hub; different field names and format.")
+CHANGES = ("Only FM-1 entries; betas left out; some others are left out or listed as a link only "
+           "(see exclusions.json and docs/schema.md); download URLs and flash layouts added; three "
+           "entries not from the hub; different field names and format.")
 
 
 def source_block():
@@ -45,11 +45,14 @@ def source_block():
 
 
 def classify(fw, excluded):
-    """('excluded' | 'link' | 'download', reason) for a hub entry."""
+    """('excluded' | 'skip' | 'beta' | 'link' | 'download', reason) for a hub
+    entry. The rules and their order are in docs/schema.md."""
     if fw["id"] in excluded:
         return "excluded", "in exclusions.json"
     if fw.get("devices") != ["m-vave-fm-1"]:
         return "skip", f"devices {fw.get('devices')}"
+    if fw.get("beta") is True:
+        return "beta", "the hub marks it beta"
     if fw.get("linkOnly"):
         return "link", "the hub lists it as a link only"
     m = L.RELEASE_TAG_URL.match(fw.get("release") or "")
@@ -118,19 +121,20 @@ def resolve_asset(fw, token):
 
 
 def fetch_and_check(entry_id, url, sha, size, identity):
-    """The layout of the package at url, after every check passes."""
+    """(layout, odd) of the package at url, after every check passes. odd
+    lists the regions that are not at the layout's standard address."""
     data = L.http_get(url)
     if len(data) != size:
         raise L.CatalogError(f"{entry_id}: size {len(data)} != {size} ({url})")
     got = L.sha256(data)
     if got != sha:
         raise L.CatalogError(f"{entry_id}: sha256 {got} != {sha} ({url})")
-    ident, layout = L.check_package(data)
+    ident, layout, odd = L.check_package(data)
     if ident != identity:
         raise L.CatalogError(f"{entry_id}: package identity {ident!r} != {identity!r}")
     if L.identity_model(ident) != L.MODEL:
         raise L.CatalogError(f"{entry_id}: package model {L.identity_model(ident)!r} is not {L.MODEL}")
-    return layout
+    return layout, odd
 
 
 def unchanged(prev, fw):
@@ -143,7 +147,7 @@ def unchanged(prev, fw):
     return None
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--hub-file", help="read a saved copy of the hub's catalog.json")
     ap.add_argument("--save-hub", help="save the hub's catalog.json here, to run again without a second read")
@@ -152,7 +156,7 @@ def main():
     ap.add_argument("--pinned", default=os.path.join(ROOT, "pinned.json"))
     ap.add_argument("--summary", help="write a Markdown summary here")
     ap.add_argument("--jobs", type=int, default=8)
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
 
     if args.hub_file:
@@ -172,11 +176,11 @@ def main():
     prev_catalog = L.load_json(args.catalog) if os.path.exists(args.catalog) else None
     prev = {e["id"]: e for e in (prev_catalog or {}).get("entries", [])}
 
-    entries, counts, notes, errors, work = {}, {"download": 0, "link": 0, "excluded": 0, "skip": 0}, [], [], []
+    entries, counts, notes, errors, work = {}, {"download": 0, "link": 0, "excluded": 0, "skip": 0, "beta": 0, "layout": 0}, [], [], []
     for fw in hub["firmwares"]:
         kind, reason = classify(fw, excluded)
         counts[kind] += 1
-        if kind in ("excluded", "skip"):
+        if kind in ("excluded", "skip", "beta"):
             notes.append(f"{kind}: {fw['id']} ({reason})")
             continue
         try:
@@ -201,6 +205,9 @@ def main():
         if e["id"] in entries or e["id"] in excluded:
             errors.append(f"pinned id {e['id']} clashes with a hub entry or an exclusion")
             continue
+        if e.get("beta") is not False:
+            errors.append(f"pinned id {e['id']}: beta must be false, the catalog has no betas")
+            continue
         old = prev.get(e["id"])
         if "download" in e and old != e:
             work.append((None, e))
@@ -209,6 +216,8 @@ def main():
         counts["download" if "download" in e else "link"] += 1
 
     def run(item):
+        """(entry, odd). odd is not empty when the package's regions are not
+        at the standard addresses: the entry is left out."""
         fw, e = item
         if fw is not None:
             url, note = resolve_asset(fw, token)
@@ -216,21 +225,27 @@ def main():
                 notes.append(f"renamed: {e['id']}: {note}")
             e["download"] = {"url": url, "sha256": fw["sha256"], "size": fw["size"]}
         d = e["download"]
-        layout = fetch_and_check(e["id"], d["url"], d["sha256"], d["size"], e["identity"])
+        layout, odd = fetch_and_check(e["id"], d["url"], d["sha256"], d["size"], e["identity"])
         if fw is None:
             if layout != e["layout"]:
                 raise L.CatalogError(f"{e['id']}: package layout {layout} != pinned {e['layout']}")
+            if odd:
+                raise L.CatalogError(f"{e['id']}: pinned package has an unusual layout: {'; '.join(odd)}")
         elif layout is None:
             raise L.CatalogError(f"{e['id']}: the package's flash layout is neither 015 nor 016; add it to exclusions.json")
         else:
             e["layout"] = layout
-        return e
+        return e, odd
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
         futures = {pool.submit(run, item): item[1]["id"] for item in work}
         for f in concurrent.futures.as_completed(futures):
             try:
-                e = f.result()
+                e, odd = f.result()
+                if odd:
+                    counts["layout"] += 1
+                    notes.append(f"layout: {e['id']} ({'; '.join(odd)})")
+                    continue
                 entries[e["id"]] = e
                 notes.append(f"checked: {e['id']} ({e['download']['url']})")
             except Exception as x:  # noqa: BLE001 - report every failure, then stop
@@ -269,13 +284,14 @@ def main():
     lines = [
         f"Hub list updated: {hub.get('updated')}",
         f"Entries: {sum(1 for e in catalog['entries'] if 'download' in e)} downloadable, "
-        f"{sum(1 for e in catalog['entries'] if 'link' in e)} link only, {counts['excluded']} excluded"
+        f"{sum(1 for e in catalog['entries'] if 'link' in e)} link only, {counts['excluded']} excluded, "
+        f"{counts['beta']} betas left out, {counts['layout']} left out for an unusual layout"
         + (f", {counts['skip']} not FM-1" if counts["skip"] else ""),
         f"Added: {', '.join(sorted(ids_after - ids_before)) or 'none'}",
-        f"Removed (dropped from the hub's list): {', '.join(sorted(ids_before - ids_after)) or 'none'}",
+        f"Removed (dropped from the hub's list or left out by a rule): {', '.join(sorted(ids_before - ids_after)) or 'none'}",
         f"Files downloaded and checked: {len(work)}",
         f"catalog.json: {'changed, sequence ' + str(catalog['sequence']) if changed else 'unchanged'}",
-    ] + [n[0].upper() + n[1:] for n in sorted(notes) if n.startswith("renamed:")]
+    ] + [n[0].upper() + n[1:] for n in sorted(notes) if n.startswith(("renamed:", "layout:"))]
     print("\n".join(lines))
     if args.summary:
         with open(args.summary, "w", encoding="utf-8") as f:
