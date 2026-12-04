@@ -1,0 +1,131 @@
+# catalog.json format
+
+`schema/catalog.schema.json` is the JSON Schema of this format.
+`scripts/verify` checks the same rules, and also that the ids are unique and sorted.
+
+## Top level
+
+| Field | Type | Meaning |
+|---|---|---|
+| `schema` | integer | The format version. It is `1`. A change that old apps cannot read gets a new number. |
+| `sequence` | integer | Goes up by 1 each time the content changes. The app must refuse a catalog with a lower `sequence` than the last one it accepted. |
+| `generated` | string | The UTC time of the last change, as `2026-12-03T21:03:00Z`. |
+| `source` | object | Where the list comes from, and its licence. |
+| `entries` | array | The firmware entries, sorted by `id`. |
+
+### `source`
+
+| Field | Value |
+|---|---|
+| `url` | `https://thefirmwarehub.com/catalog.json` |
+| `home` | `https://thefirmwarehub.com` |
+| `attribution` | `Firmware list: The Firmware Hub – thefirmwarehub.com` |
+| `licence` | `CC-BY-4.0` |
+| `licenceUrl` | `https://creativecommons.org/licenses/by/4.0/` |
+| `changes` | A short text that says what this list changes from the hub's list. |
+
+The hub's terms ask for its name and address where people see the list.
+Show `attribution` on the list screen and in About.
+Where links work, link it to `home`.
+
+## Entries
+
+Each entry has these fields:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `id` | string | The hub's id, or our own id for an entry from `pinned.json`. Lower case. |
+| `name` | string | The firmware's name. |
+| `maker` | string | The firmware's maker, as the hub gives it. |
+| `home` | string | The maker's project page (HTTPS). |
+| `model` | string | Always `FM-1`. |
+| `version` | string or null | The version, as the hub gives it. Null when the hub gives none. |
+| `date` | string or null | The release date, `YYYY-MM-DD`. Null when it is not known. |
+| `beta` | boolean | True for a pre-release. |
+| `identity` | string | What the package says it is, such as `FM-1_900`. |
+| `layout` | `"015"`, `"016"` or null | The flash layout. See below. |
+| `chip` | `"new"`, `"old"`, `"any"` or null | Which flash chip the firmware knows. See below. |
+| `base` | array of strings | The ids of the firmwares it is built on, such as `["felucca"]`. |
+| `licence` | string or null | The licence, as the hub gives it. Null when none is stated. |
+
+An entry also has one of these two fields:
+
+- `download`: an object with `url`, `sha256` and `size`. Carrier can download and install this firmware.
+- `link`: an HTTPS URL. Carrier only opens this page. It does not download anything.
+
+### `download`
+
+| Field | Meaning |
+|---|---|
+| `url` | The maker's file. It is a GitHub release asset (`https://github.com/<owner>/<repo>/releases/download/...`) or a file at a pinned commit (`https://raw.githubusercontent.com/<owner>/<repo>/<40-hex commit>/...`). |
+| `sha256` | The SHA-256 of the file, 64 lower-case hex digits. |
+| `size` | The size of the file in bytes, at most 4 MiB. |
+
+The app must refuse a file whose size or SHA-256 is different.
+Tell the user that the maker changed the file.
+
+For a `download` entry, `layout` and `chip` are never null.
+`licence` is one of the licences in the next section.
+
+### `layout`
+
+`scripts/sync` reads the layout from the package's flash image. It uses the same test as Carrier's `FlashAnalysis`:
+
+- `015`: `USR` at `0xEA000`, and `VM` at `0x93000` or `BTIF` at `0xE9000`.
+- `016`: `VM` at `0xBA000`, `SEQ64` at `0xDA000` and `BTIF` at `0xEC000`.
+
+Some `015` firmwares keep `VM` at another address.
+Before an install, Carrier compares the full region lists of the unit and the package. Thus Carrier still warns about these firmwares.
+
+A `link` entry has `layout` null unless it is known from another source, because nothing is downloaded.
+
+### `chip`
+
+The hub's `chip` field:
+
+- `new`: the firmware knows the newer flash chip, `0xB36014`.
+- `old`: it knows only `0x856014`.
+- `any`: it does not check the chip.
+
+The hub's terms forbid installing an `old` firmware on an FM-1 with the newer chip.
+Carrier must obey this rule.
+Null means that the value is not known. Only a `link` entry can have null.
+
+## Which entries go in
+
+`scripts/sync` reads each FM-1 entry of the hub's list and applies these rules in this order:
+
+1. If the id is in `exclusions.json`, the entry is left out.
+2. If the hub marks the entry `linkOnly`, it becomes a `link` entry.
+3. If the release is not a GitHub release, it becomes a `link` entry.
+4. If the hub gives no licence, it becomes a `link` entry.
+5. If the licence is not one of `GPL-2.0`, `GPL-2.0-only`, `GPL-2.0-or-later`, `GPL-3.0`, `GPL-3.0-only`, `GPL-3.0-or-later`, `MPL-2.0`, `MIT` or `Apache-2.0`, it becomes a `link` entry.
+6. All other entries become `download` entries.
+
+For a `link` entry from the hub, `link` is the hub's release page, or the project page if there is no release page.
+
+The entries in `pinned.json` do not come from the hub.
+They are the stock M-VAVE V15 (a download), the stock M-VAVE V16 (a link) and Baud Girl FM-1+VA (a link).
+The `why` field in `pinned.json` gives the reason for each value. It is not copied to `catalog.json`.
+
+The hub's SMK-37 firmwares are not in the list. Snoop37 is a candidate for later.
+
+### Downloads
+
+For each new or changed `download` entry, `scripts/sync` does these steps:
+
+1. It finds the release asset with the GitHub API, from the hub's asset ID or release tag.
+2. It downloads the file from the maker's release. It never downloads from the hub.
+3. It compares the size and the SHA-256 with the hub's values.
+4. It reads the package. The package identity must match the hub's. The app files must pass their CRC checks with the chip key `0x980F`.
+5. It reads the layout. A layout that is not `015` or `016` stops the run.
+
+If one check fails, the run stops and does not write `catalog.json`.
+To continue, add the entry to `exclusions.json` with a reason.
+
+An entry that is no longer in the hub's list is removed from `catalog.json`.
+
+## Signature
+
+`catalog.json.sig` is the raw 64-byte Ed25519 signature of the exact bytes of `catalog.json`.
+See `docs/signing.md`.

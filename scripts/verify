@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Check catalog.json.
+
+Checks the structure (docs/schema.md), that no excluded id is listed, and
+that the pinned entries match pinned.json. Then downloads every file again
+and checks its size, its sha256, its identity and its flash layout. This
+catches release assets that were replaced or deleted.
+
+Usage: scripts/verify [--catalog PATH] [--previous PATH] [--offline]
+
+--previous: the catalog on main. If the content changed, sequence must be
+higher. If not, sequence must be the same.
+--offline: skip the downloads.
+"""
+
+import argparse
+import concurrent.futures
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalog_lib as L  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def check_download(e):
+    d = e["download"]
+    data = L.http_get(d["url"])
+    if len(data) != d["size"]:
+        raise L.CatalogError(f"size {len(data)} != {d['size']}")
+    got = L.sha256(data)
+    if got != d["sha256"]:
+        raise L.CatalogError(f"sha256 {got} != {d['sha256']}")
+    ident, layout = L.check_package(data)
+    if ident != e["identity"]:
+        raise L.CatalogError(f"package identity {ident!r} != {e['identity']!r}")
+    if layout != e["layout"]:
+        raise L.CatalogError(f"package layout {layout} != {e['layout']}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--catalog", default=os.path.join(ROOT, "catalog.json"))
+    ap.add_argument("--exclusions", default=os.path.join(ROOT, "exclusions.json"))
+    ap.add_argument("--pinned", default=os.path.join(ROOT, "pinned.json"))
+    ap.add_argument("--previous", help="the catalog to compare sequence with")
+    ap.add_argument("--offline", action="store_true", help="skip the downloads")
+    ap.add_argument("--jobs", type=int, default=8)
+    args = ap.parse_args()
+
+    catalog = L.load_json(args.catalog)
+    problems = L.validate(catalog)
+    if problems:
+        for p in problems:
+            print(f"error: {p}", file=sys.stderr)
+        return 1
+
+    entries = catalog["entries"]
+    by_id = {e["id"]: e for e in entries}
+    for x in sorted(L.exclusion_ids(L.load_json(args.exclusions)) & set(by_id)):
+        problems.append(f"{x}: listed, but exclusions.json excludes it")
+    for p in L.load_json(args.pinned)["entries"]:
+        want = {k: v for k, v in p.items() if k != "why"}
+        if by_id.get(p["id"]) != want:
+            problems.append(f"{p['id']}: does not match pinned.json")
+
+    if args.previous:
+        prev = L.load_json(args.previous)
+        if L.content(prev) != L.content(catalog):
+            if catalog["sequence"] <= prev["sequence"]:
+                problems.append(f"content changed but sequence {catalog['sequence']} is not above {prev['sequence']}")
+        elif catalog["sequence"] != prev["sequence"]:
+            problems.append(f"content is the same but sequence changed from {prev['sequence']} to {catalog['sequence']}")
+
+    downloads = [e for e in entries if "download" in e]
+    if not args.offline:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
+            futures = {pool.submit(check_download, e): e for e in downloads}
+            for f in concurrent.futures.as_completed(futures):
+                e = futures[f]
+                try:
+                    f.result()
+                except Exception as x:  # noqa: BLE001 - report every failure
+                    problems.append(f"{e['id']}: {x} ({e['download']['url']})")
+
+    for p in sorted(problems):
+        print(f"error: {p}", file=sys.stderr)
+    checked = "not downloaded" if args.offline else "downloaded and checked"
+    print(f"{len(downloads)} downloadable entries {checked}, {len(entries) - len(downloads)} link only, "
+          f"{len(problems)} problems")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except L.CatalogError as x:
+        print(f"error: {x}", file=sys.stderr)
+        sys.exit(1)
