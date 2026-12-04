@@ -165,6 +165,10 @@ def good_catalog():
                 "model": "FM-1", "version": "1.0", "date": "2026-11-01", "beta": False,
                 "identity": "FM-1_900", "layout": "015", "chip": "new", "base": ["felucca"],
                 "licence": "GPL-3.0",
+                "kind": ["groove", "dev"], "tags": ["vintage", "generative"],
+                "description": "A groovebox.", "repo": "https://github.com/m/a",
+                "play": "https://m.github.io/a/", "video": None, "cheat": "https://m.github.io/a/cheat/",
+                "stars": 12,
                 "download": {"url": "https://github.com/m/a/releases/download/v1.0/a-1.0.fwsc",
                              "sha256": "0" * 64, "size": 610000},
             },
@@ -235,6 +239,112 @@ class ValidateTests(unittest.TestCase):
     def test_sequence_bool(self):
         self.bad(lambda c: c.update(sequence=True))
 
+    def test_optional_fields_may_be_missing(self):
+        # Entry "b" has none of them, like a pinned entry.
+        c = good_catalog()
+        self.assertFalse(set(L.OPTIONAL_FIELDS) & set(c["entries"][1]))
+        self.assertEqual(L.validate(c), [])
+
+    def test_optional_fields_may_be_null(self):
+        c = good_catalog()
+        c["entries"][1].update({f: None for f in L.OPTIONAL_FIELDS})
+        self.assertEqual(L.validate(c), [])
+
+    def test_empty_tags_are_valid(self):
+        c = good_catalog()
+        c["entries"][0]["tags"] = []
+        self.assertEqual(L.validate(c), [])
+
+    def test_empty_kind(self):
+        self.bad(lambda c: c["entries"][0].update(kind=[]))
+
+    def test_kind_is_a_list(self):
+        self.bad(lambda c: c["entries"][0].update(kind="groove"))
+
+    def test_upper_case_tag(self):
+        self.bad(lambda c: c["entries"][0].update(tags=["Vintage"]))
+
+    def test_duplicate_tag(self):
+        self.bad(lambda c: c["entries"][0].update(tags=["ambient", "ambient"]))
+
+    def test_http_links(self):
+        for f in ("repo", "play", "video", "cheat"):
+            self.bad(lambda c, f=f: c["entries"][0].update({f: "http://m.github.io/a/"}))
+            self.bad(lambda c, f=f: c["entries"][0].update({f: "javascript:alert(1)"}))
+
+    def test_description_needs_repo(self):
+        self.bad(lambda c: c["entries"][0].update(repo=None))
+        self.bad(lambda c: c["entries"][0].pop("repo"))
+
+    def test_blank_description(self):
+        self.bad(lambda c: c["entries"][0].update(description="  "))
+
+    def test_long_description(self):
+        self.bad(lambda c: c["entries"][0].update(description="x" * (L.MAX_DESCRIPTION + 1)))
+
+    def test_negative_stars(self):
+        self.bad(lambda c: c["entries"][0].update(stars=-1))
+
+    def test_stars_bool(self):
+        self.bad(lambda c: c["entries"][0].update(stars=True))
+
+    def test_unknown_optional_field(self):
+        self.bad(lambda c: c["entries"][0].update(card="https://m.github.io/a/card.png"))
+
+
+class HubExtrasTests(unittest.TestCase):
+    def hub(self, **kw):
+        fw = {"id": "x", "kind": "synth", "vintage": False, "ambient": True, "generative": True,
+              "what": " A synth. ", "repo": "o/r", "play": "https://o.github.io/r/", "video": None,
+              "cheat": None, "stars": 3}
+        fw.update(kw)
+        return fw
+
+    def test_fields(self):
+        extras, notes = L.hub_extras(self.hub())
+        self.assertEqual(extras, {
+            "kind": ["synth"], "tags": ["ambient", "generative"], "description": "A synth.",
+            "repo": "https://github.com/o/r", "play": "https://o.github.io/r/", "video": None,
+            "cheat": None, "stars": 3,
+        })
+        self.assertEqual(notes, [])
+
+    def test_kind_list_is_kept(self):
+        self.assertEqual(L.hub_extras(self.hub(kind=["groove", "dev"]))[0]["kind"], ["groove", "dev"])
+
+    def test_tags_keep_a_fixed_order(self):
+        fw = self.hub(vintage=True, ambient=True, generative=True)
+        self.assertEqual(L.hub_extras(fw)[0]["tags"], ["vintage", "ambient", "generative"])
+
+    def test_only_true_is_a_tag(self):
+        fw = self.hub(vintage="yes", ambient=1, generative=None)
+        self.assertEqual(L.hub_extras(fw)[0]["tags"], [])
+
+    def test_missing_fields_are_null(self):
+        extras, _ = L.hub_extras({"id": "x"})
+        self.assertEqual(extras, {"kind": None, "tags": [], "description": None, "repo": None,
+                                  "play": None, "video": None, "cheat": None, "stars": None})
+
+    def test_bad_values_become_null_with_a_note(self):
+        extras, notes = L.hub_extras(self.hub(kind="Synth", play="http://o.github.io/r/", stars=-2))
+        self.assertEqual((extras["kind"], extras["play"], extras["stars"]), (None, None, None))
+        self.assertEqual(len(notes), 3)
+
+    def test_no_repo_drops_the_description(self):
+        # The hub's terms: a card text only with a link to the maker's repository.
+        for repo in (None, "https://github.com/o/r", "o/r/extra"):
+            extras, _ = L.hub_extras(self.hub(repo=repo))
+            self.assertEqual((extras["repo"], extras["description"]), (None, None), repo)
+
+    def test_blank_description_is_null(self):
+        self.assertIsNone(L.hub_extras(self.hub(what="   "))[0]["description"])
+
+    def test_extras_always_validate(self):
+        for fw in (self.hub(), {"id": "x"}, self.hub(kind=5, what="x" * 5000, repo=7, cheat="ftp://x")):
+            c = good_catalog()
+            c["entries"][0].update(L.hub_extras(fw)[0])
+            self.assertEqual(L.validate(c), [], fw)
+
 
 class SchemaFileTests(unittest.TestCase):
     """schema/catalog.schema.json must name the same fields as validate()."""
@@ -249,6 +359,9 @@ class SchemaFileTests(unittest.TestCase):
         self.assertEqual(sorted(s["$defs"]["download"]["properties"]["licence"]["enum"]),
                          sorted(L.DOWNLOAD_LICENCES))
         self.assertEqual(s["properties"]["source"]["properties"]["attribution"]["const"], L.HUB_ATTRIBUTION)
+        self.assertEqual(sorted(common["properties"]), sorted(L.ENTRY_FIELDS + L.OPTIONAL_FIELDS))
+        self.assertEqual(common["properties"]["description"]["maxLength"], L.MAX_DESCRIPTION)
+        self.assertEqual(s["$defs"]["words"]["items"]["pattern"], L.WORD.pattern)
 
 
 def hub_entry(**kw):
@@ -311,10 +424,13 @@ class SyncTests(unittest.TestCase):
             "base": [], "lic": "GPL-3.0", "devices": ["m-vave-fm-1"],
             "release": f"https://github.com/m/{fid}/releases/tag/v1", "tag": "v1",
             "sha256": L.sha256(package), "size": len(package),
+            "kind": "groove", "vintage": True, "ambient": False, "generative": False,
+            "what": f"{fid} card text", "repo": f"m/{fid}", "play": f"https://m.github.io/{fid}/",
+            "video": None, "cheat": None, "stars": 4,
         }
 
-    def run_sync(self, hub_entries, packages):
-        tmp = tempfile.mkdtemp()
+    def run_sync(self, hub_entries, packages, tmp=None):
+        tmp = tmp or tempfile.mkdtemp()
         paths = {n: os.path.join(tmp, n + ".json") for n in ("hub", "exclusions", "pinned")}
         write_json(paths["hub"], {"license": {"license": "CC-BY-4.0"}, "updated": "test",
                                   "firmwares": hub_entries})
@@ -353,6 +469,28 @@ class SyncTests(unittest.TestCase):
         self.assertEqual((kept["layout"], kept["beta"]), ("015", False))
         self.assertIn("download", kept)
         self.assertEqual(L.validate(catalog), [])
+        self.assertEqual({k: kept[k] for k in L.OPTIONAL_FIELDS}, {
+            "kind": ["groove"], "tags": ["vintage"], "description": "normal card text",
+            "repo": "https://github.com/m/normal", "play": "https://m.github.io/normal/",
+            "video": None, "cheat": None, "stars": 4,
+        })
+
+    def test_link_entry_has_the_extras(self):
+        hub = [dict(self.full_hub_entry("lnk", "FM-1_904", False, b"x"), linkOnly=True)]
+        catalog = self.run_sync(hub, {})
+        e = catalog["entries"][0]
+        self.assertEqual((e["link"], e["description"], e["repo"]),
+                         ("https://github.com/m/lnk/releases/tag/v1", "lnk card text", "https://github.com/m/lnk"))
+        self.assertEqual(L.validate(catalog), [])
+
+    def test_a_star_change_bumps_sequence(self):
+        packages = {"normal": make_package("FM-1_900", LAYOUT_015)}
+        tmp = tempfile.mkdtemp()
+        hub = [self.full_hub_entry("normal", "FM-1_900", False, packages["normal"])]
+        first = self.run_sync(hub, packages, tmp)
+        self.assertEqual(self.run_sync(hub, packages, tmp)["sequence"], first["sequence"])
+        hub[0]["stars"] = 5
+        self.assertEqual(self.run_sync(hub, packages, tmp)["sequence"], first["sequence"] + 1)
 
 
 class VerifyTests(unittest.TestCase):

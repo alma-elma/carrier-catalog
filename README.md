@@ -11,7 +11,9 @@ trademarks of their owners.
 
 - `catalog.json`: the list that Carrier downloads. Each entry names a
   firmware, its maker and its project page. A downloadable entry also has
-  the URL of the maker's release file, its SHA-256 and its size. Betas and
+  the URL of the maker's release file, its SHA-256 and its size. Entries
+  from the hub also have categories, style tags, the maker's description
+  and links to try the firmware in a browser. Betas and
   firmware with an unusual flash layout are not in the list.
 - `exclusions.json`: entries that the sync keeps out, with the reason.
 - `pinned.json`: entries that do not come from the hub.
@@ -51,5 +53,7 @@ See `docs/schema.md` for the format and `docs/signing.md` for the keys.
 - Scripts, workflows and documents: MIT, in `LICENSE`.
 - `catalog.json`: CC BY 4.0, in `LICENSE-DATA`. It is adapted from the
   firmware list of The Firmware Hub. `LICENSE-DATA` says what changed.
+  The `description` texts are not under CC BY 4.0: they belong to their
+  makers. Show each one with its maker's name and a link to its `repo`.
 - Each firmware is under its maker's own licence. The `licence` field
   gives it as the hub reports it.

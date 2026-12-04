@@ -50,9 +50,25 @@
         "layout": { "enum": ["015", "016", null] },
         "chip": { "enum": ["new", "old", "any", null] },
         "base": { "type": "array", "items": { "type": "string" } },
-        "licence": { "type": ["string", "null"], "minLength": 1 }
-      }
+        "licence": { "type": ["string", "null"], "minLength": 1 },
+        "kind": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/words", "minItems": 1 }] },
+        "tags": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/words" }] },
+        "description": { "type": ["string", "null"], "minLength": 1, "maxLength": 2000, "pattern": "\\S" },
+        "repo": { "$ref": "#/$defs/httpsOrNull" },
+        "play": { "$ref": "#/$defs/httpsOrNull" },
+        "video": { "$ref": "#/$defs/httpsOrNull" },
+        "cheat": { "$ref": "#/$defs/httpsOrNull" },
+        "stars": { "type": ["integer", "null"], "minimum": 0 }
+      },
+      "if": { "required": ["description"], "properties": { "description": { "type": "string" } } },
+      "then": { "required": ["repo"], "properties": { "repo": { "$ref": "#/$defs/https" } } }
     },
+    "words": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+    },
+    "httpsOrNull": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/https" }] },
     "download": {
       "required": ["download"],
       "not": { "required": ["link"] },

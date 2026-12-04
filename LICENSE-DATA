@@ -25,6 +25,11 @@ Changes made by Alma Elma LLC:
 Firmware names belong to their makers. The firmware files are not in this
 repository. Each maker's licence covers its own firmware.
 
+The description field of each entry is its maker's card text. Card texts
+belong to their makers and are not under CC BY 4.0. Where you show one,
+name its maker and link its repository (the maker and repo fields). See
+docs/schema.md, "Card texts".
+
 The adapted list is licensed under CC BY 4.0 by Alma Elma LLC. The full
 licence text follows.
 
