@@ -225,7 +225,10 @@ def regions(flash, key=CHIP_KEY):
     return {e["name"]: e["address"] for e in app_table(flash, key) if e["attribute"] in (0x12, 0x92)}
 
 
-# The regions that layout_of reads, at their address in each layout.
+# The regions that layout_of reads, at their address in each layout. A
+# download with one of them missing or moved is left out of the catalog. It
+# can come back when Carrier's FlashAnalysis detects its layout and warns
+# about saves before an install (docs/schema.md).
 STANDARD_REGIONS = {
     "015": {"VM": 0x93000, "BTIF": 0xE9000, "USR": 0xEA000},
     "016": {"VM": 0xBA000, "SEQ64": 0xDA000, "BTIF": 0xEC000},

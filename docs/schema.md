@@ -86,6 +86,22 @@ If one of these regions is missing or at another address, the entry is left out.
 Other regions in the package are not compared.
 `STANDARD_REGIONS` in `scripts/catalog_lib.py` holds these addresses.
 
+On 2026-12-03 this rule left out five `015` firmwares. Each has `VM` at another address. `BTIF` and `USR` are standard. The values are from the package's app table:
+
+| id | `VM` address | `VM` length | `BTIF` | `USR` |
+|---|---|---|---|---|
+| (stock V15) | `0x93000` | `0x56000` | `0xE9000`, `0x1000` | `0xEA000`, `0x12000` |
+| `bubba` | `0xE1000` | `0x8000` | `0xE9000`, `0x1000` | `0xEA000`, `0x12000` |
+| `loom` | `0x97000` | `0x52000` | `0xE9000`, `0x1000` | `0xEA000`, `0x12000` |
+| `playa` | `0xA6000` | `0x43000` | `0xE9000`, `0x1000` | `0xEA000`, `0x12000` |
+| `seamonsterchoir` | `0xCE000` | `0x1B000` | `0xE9000`, `0x1000` | `0xEA000`, `0x12000` |
+| `yehnah` | `0x97000` | `0x52000` | `0xE9000`, `0x1000` | `0xEA000`, `0x12000` |
+
+In each one, `VM` ends at `0xE9000`, as in the stock layout. Only its start moves.
+
+These firmwares come back when Carrier's `FlashAnalysis` detects their layout and warns about saves before an install.
+To let them back in, change this rule. Do the same as for the FM1 Open entries in `exclusions.json`.
+
 A `link` entry has `layout` null unless it is known from another source, because nothing is downloaded.
 
 ### `chip`
@@ -111,7 +127,7 @@ Null means that the value is not known. Only a `link` entry can have null.
 5. If the hub gives no licence, it becomes a `link` entry.
 6. If the licence is not one of `GPL-2.0`, `GPL-2.0-only`, `GPL-2.0-or-later`, `GPL-3.0`, `GPL-3.0-only`, `GPL-3.0-or-later`, `MPL-2.0`, `MIT` or `Apache-2.0`, it becomes a `link` entry.
 7. All other entries become `download` entries.
-8. If the package of a `download` entry has a region at an address that is not standard (see `layout`), the entry is left out.
+8. If the package of a `download` entry has a region at an address that is not standard (see `layout`), the entry is left out. It comes back when Carrier's `FlashAnalysis` detects that layout and warns about saves before an install.
 
 For a `link` entry from the hub, `link` is the hub's release page, or the project page if there is no release page.
 
