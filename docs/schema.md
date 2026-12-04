@@ -48,6 +48,36 @@ Each entry has these fields:
 | `base` | array of strings | The ids of the firmwares it is built on, such as `["felucca"]`. |
 | `licence` | string or null | The licence, as the hub gives it. Null when none is stated. |
 
+An entry can also have these fields. They are for display only.
+`scripts/sync` writes all of them for an entry from the hub, with null when the hub gives no value.
+The entries from `pinned.json` do not have them.
+An app must accept an entry with or without them, and must ignore fields that it does not know.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `kind` | array of strings, or null | The categories, from the hub's `kind`. At least one. Today's values are `synth`, `groove`, `drums`, `tracker`, `chords`, `dev` and `other`. The hub can add more. Each value is a lower-case word (`^[a-z][a-z0-9-]*$`). The hub gives one value for most entries and a list for a few: the sync always writes a list. |
+| `tags` | array of strings, or null | The style tags, from the hub's `vintage`, `ambient` and `generative` flags, in that order. Empty when no flag is true. Each value is a lower-case word, so more tags can come later. |
+| `description` | string or null | The maker's card text, from the hub's `what`. At most 2000 characters. See "Card texts" below. |
+| `repo` | string or null | The maker's repository, `https://github.com/<owner>/<name>`, from the hub's `repo`. Always present when `description` is present. |
+| `play` | string or null | A page that plays the firmware in a browser (HTTPS), from the hub's `play`. |
+| `video` | string or null | A demo video (HTTPS), from the hub's `video`. |
+| `cheat` | string or null | A cheat sheet or manual (HTTPS), from the hub's `cheat`. |
+| `stars` | integer or null | The repository's GitHub stars, as the hub counted them on its last update. |
+
+A hub value of the wrong shape becomes null, and the sync summary names it.
+It does not stop the run.
+The hub counts `stars` again each day. Thus most daily syncs change `catalog.json`.
+
+### Card texts
+
+The hub's terms: "Card texts and pictures belong to their makers … not under this licence: name each maker and link its repository."
+Thus `description` is not under CC BY 4.0. It belongs to the maker.
+
+Where an app shows `description`, it must also show the maker's name (`maker`) and a working link to `repo`, next to the text.
+On a screen without links, write out the `repo` address.
+`scripts/sync` leaves out `description` when the hub gives no valid `repo`.
+This catalog has no card pictures.
+
 An entry also has one of these two fields:
 
 - `download`: an object with `url`, `sha256` and `size`. Carrier can download and install this firmware.

@@ -86,6 +86,14 @@ def base_entry(fw):
     }
 
 
+def hub_entry_extras(fw, notes):
+    """The optional display fields of hub entry fw (docs/schema.md). Values of
+    the wrong shape become null and a note, and never stop the run."""
+    extras, problems = L.hub_extras(fw)
+    notes += [f"field: {x}" for x in problems]
+    return extras
+
+
 def resolve_asset(fw, token):
     """(URL, note) for the hub entry's release asset. note is None, or says
     that the repository has a new name."""
@@ -188,6 +196,7 @@ def main(argv=None):
         except L.CatalogError as x:
             errors.append(str(x))
             continue
+        e.update(hub_entry_extras(fw, notes))
         if kind == "link":
             e["link"] = fw.get("release") or fw["source"]
             entries[fw["id"]] = e
@@ -291,7 +300,7 @@ def main(argv=None):
         f"Removed (dropped from the hub's list or left out by a rule): {', '.join(sorted(ids_before - ids_after)) or 'none'}",
         f"Files downloaded and checked: {len(work)}",
         f"catalog.json: {'changed, sequence ' + str(catalog['sequence']) if changed else 'unchanged'}",
-    ] + [n[0].upper() + n[1:] for n in sorted(notes) if n.startswith(("renamed:", "layout:"))]
+    ] + [n[0].upper() + n[1:] for n in sorted(notes) if n.startswith(("renamed:", "layout:", "field:"))]
     print("\n".join(lines))
     if args.summary:
         with open(args.summary, "w", encoding="utf-8") as f:

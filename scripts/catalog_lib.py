@@ -285,6 +285,15 @@ def identity_model(identity):
 
 ENTRY_FIELDS = ["id", "name", "maker", "home", "model", "version", "date", "beta", "identity",
                 "layout", "chip", "base", "licence"]
+# Fields that an entry may leave out. scripts/sync writes all of them for a
+# hub entry, null when the hub gives no value. Pinned entries leave them out.
+# Apps that do not know them ignore them.
+OPTIONAL_FIELDS = ["kind", "tags", "description", "repo", "play", "video", "cheat", "stars"]
+# The hub's boolean style flags, in the order they go into tags.
+HUB_TAGS = ["vintage", "ambient", "generative"]
+WORD = re.compile(r"^[a-z][a-z0-9-]*$")
+REPO = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+MAX_DESCRIPTION = 2000
 TOP_FIELDS = ["schema", "sequence", "generated", "source", "entries"]
 SOURCE_FIELDS = ["url", "home", "attribution", "licence", "licenceUrl", "changes"]
 ID = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
@@ -295,6 +304,91 @@ GENERATED = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 
 def _https(v):
     return isinstance(v, str) and v.startswith("https://") and not any(c.isspace() for c in v)
+
+
+def _words(v):
+    """True for a list of distinct lower-case words, such as ["groove", "dev"]."""
+    return isinstance(v, list) and all(isinstance(w, str) and WORD.match(w) for w in v) and len(set(v)) == len(v)
+
+
+def _optional_problems(e):
+    """Problems with the optional fields of entry e. A missing field is fine."""
+    p = []
+    if e.get("kind") is not None and not (_words(e["kind"]) and e["kind"]):
+        p.append("kind is not null or a non-empty list of distinct lower-case words")
+    if e.get("tags") is not None and not _words(e["tags"]):
+        p.append("tags is not null or a list of distinct lower-case words")
+    for f in ("repo", "play", "video", "cheat"):
+        if e.get(f) is not None and not _https(e[f]):
+            p.append(f"{f} is not null or an HTTPS URL")
+    d = e.get("description")
+    if d is not None:
+        if not isinstance(d, str) or not d.strip() or len(d) > MAX_DESCRIPTION:
+            p.append(f"description is not null or a string of 1 to {MAX_DESCRIPTION} characters")
+        # The hub's terms: a maker's card text goes with the maker's name
+        # and a link to its repository.
+        if e.get("repo") is None:
+            p.append("description needs a repo")
+    s = e.get("stars")
+    if s is not None and (not isinstance(s, int) or isinstance(s, bool) or s < 0):
+        p.append("stars is not null or an integer of 0 or more")
+    return p
+
+
+def hub_extras(fw):
+    """The optional fields for hub entry fw, and notes about values left out.
+
+    A value of the wrong shape becomes null and a note: these fields are for
+    display only, so they never stop a sync."""
+    notes = []
+
+    def https(field):
+        v = fw.get(field)
+        if v is None:
+            return None
+        if _https(v):
+            return v
+        notes.append(f"{fw['id']}: {field} {v!r} is not an HTTPS URL")
+        return None
+
+    kind = fw.get("kind")
+    kind = [kind] if isinstance(kind, str) else kind
+    if kind is not None and not (_words(kind) and kind):
+        notes.append(f"{fw['id']}: kind {fw.get('kind')!r} is not a word or a list of words")
+        kind = None
+
+    repo = fw.get("repo")
+    if repo is not None and not (isinstance(repo, str) and REPO.match(repo)):
+        notes.append(f"{fw['id']}: repo {repo!r} is not owner/name")
+        repo = None
+    repo = f"https://github.com/{repo}" if repo else None
+
+    what = fw.get("what")
+    what = what.strip() if isinstance(what, str) else None
+    if what and len(what) > MAX_DESCRIPTION:
+        notes.append(f"{fw['id']}: description longer than {MAX_DESCRIPTION} characters")
+        what = None
+    if what and repo is None:
+        # The hub's terms: show a card text only with a link to the maker's repository.
+        notes.append(f"{fw['id']}: description left out, no repo")
+        what = None
+
+    stars = fw.get("stars")
+    if stars is not None and (not isinstance(stars, int) or isinstance(stars, bool) or stars < 0):
+        notes.append(f"{fw['id']}: stars {stars!r} is not a count")
+        stars = None
+
+    extras = {
+        "kind": kind,
+        "tags": [t for t in HUB_TAGS if fw.get(t) is True],
+        "description": what or None,
+        "repo": repo,
+        "play": https("play"),
+        "video": https("video"),
+        "cheat": https("cheat"),
+        "stars": stars,
+    }
+    return extras, notes
 
 
 def validate(catalog):
@@ -338,9 +432,10 @@ def validate(catalog):
         if len(kinds) != 1:
             p.append(f"{where} must have exactly one of download or link")
             continue
-        if sorted(e) != sorted(ENTRY_FIELDS + kinds):
+        if not set(ENTRY_FIELDS + kinds) <= set(e) <= set(ENTRY_FIELDS + kinds + OPTIONAL_FIELDS):
             p.append(f"{where} has fields {sorted(e)}")
             continue
+        p += [f"{where}: {x}" for x in _optional_problems(e)]
         if not isinstance(e["id"], str) or not ID.match(e["id"]):
             p.append(f"{where}: bad id")
         elif e["id"] in seen:
