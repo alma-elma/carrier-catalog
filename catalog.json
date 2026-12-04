@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "sequence": 3,
-  "generated": "2026-12-04T06:23:16Z",
+  "sequence": 4,
+  "generated": "2026-12-04T13:57:09Z",
   "source": {
     "url": "https://thefirmwarehub.com/catalog.json",
     "home": "https://thefirmwarehub.com",
@@ -39,6 +39,36 @@
         "url": "https://github.com/seajaysec/386-DX-FM1-KaraokeBot/releases/download/v2.0/386dx-2.0.fwsc",
         "sha256": "2ba90c24c0586c7519bc524113a9727e43fec60dd3314ddc245179833871e059",
         "size": 609406
+      }
+    },
+    {
+      "id": "a22",
+      "name": "A22",
+      "maker": "A22",
+      "home": "https://github.com/abektes/a22/tree/v1.0.0",
+      "model": "FM-1",
+      "version": "1.0.0",
+      "date": "2026-12-03",
+      "beta": false,
+      "identity": "FM-1_4122010000",
+      "layout": "015",
+      "chip": "new",
+      "base": [],
+      "licence": "MIT",
+      "kind": [
+        "synth"
+      ],
+      "tags": [],
+      "description": "An FM workstation: fifteen engines (FM, electric piano, analog, wavetable, drums, 8-bit chip, modelled saxophone, clarinet and flute, and more) with eight algorithms each, eight effects, a four-track tape with knob automation, a mixer, sequencers and colour vector graphics. Derived from h1 by Jake…",
+      "repo": "https://github.com/abektes/a22",
+      "play": "https://abektes.github.io/a22/sim/",
+      "video": null,
+      "cheat": null,
+      "stars": 15,
+      "download": {
+        "url": "https://github.com/abektes/a22/releases/download/v1.0.0/a22-1.0.0.fwsc",
+        "sha256": "d8ef133a9e81c66125f7722e0625d9fc465b3cedb4815b77ab5e627be7316bcf",
+        "size": 616816
       }
     },
     {
@@ -224,7 +254,7 @@
       "play": "https://charlesvestal.github.io/fm1-amb/emu/",
       "video": null,
       "cheat": null,
-      "stars": 159,
+      "stars": 160,
       "download": {
         "url": "https://github.com/charlesvestal/fm1-amb/releases/download/v1.3.3/amb-1.3.3.fwsc",
         "sha256": "e914a867ca9a817830cfb364d375ec5870a0edb68b542570840e8a327fe022c9",
@@ -816,8 +846,8 @@
       "maker": "Nuno Zimas",
       "home": "https://github.com/nzimas/bigorna/tree/main",
       "model": "FM-1",
-      "version": "2026.11.26",
-      "date": "2026-11-26",
+      "version": "2026.12.03",
+      "date": "2026-12-03",
       "beta": false,
       "identity": "FM-1_8125",
       "layout": null,
@@ -872,10 +902,10 @@
       "id": "bluesbox",
       "name": "Blues Box",
       "maker": "Brian Provost",
-      "home": "https://github.com/provostprovost/blues/tree/v2.3.1",
+      "home": "https://github.com/provostprovost/blues/tree/v2.3.2",
       "model": "FM-1",
-      "version": "2.3.1",
-      "date": "2026-11-27",
+      "version": "2.3.2",
+      "date": "2026-12-03",
       "beta": false,
       "identity": "FM-1_615023",
       "layout": "015",
@@ -888,15 +918,15 @@
         "groove"
       ],
       "tags": [],
-      "description": "Live 3-piece blues & funk backing band for the FM-1. Features 19 grooves, 25 lead voices with Easy Lead scale-lock, 5-level Band Heat escalation, style-matched intros/outros, Chocolate footswitch control, and an animated 8-bit stage with a chord-flashing Tweed amp.",
+      "description": "12-bar and 8-bar blues backing band (14 grooves, 14 bass engines, 18 keyboard tones, 12 drum kits) with independent Fullness & Variation controls, live cues, 16 white-key preset slots, and a 4-voice lead synth with chord-root & blues-scale LED guides.",
       "repo": "https://github.com/provostprovost/blues",
-      "play": "https://joakimeriksson.github.io/fm1-emu/?package=https://provostprovost.github.io/blues/bluesbox.fwsc&name=BLUES%20BOX&mhz=60",
+      "play": null,
       "video": null,
-      "cheat": "https://provostprovost.github.io/blues/",
+      "cheat": null,
       "stars": 5,
       "download": {
-        "url": "https://github.com/provostprovost/blues/releases/download/v2.3.1/bluesbox-2.3.1.fwsc",
-        "sha256": "dec1f2bdc52da537a607029c653b8ca8d81b2aa4075c7c0f2c59bbe2b91ee1cf",
+        "url": "https://github.com/provostprovost/blues/releases/download/v2.3.2/bluesbox-2.3.2.fwsc",
+        "sha256": "5ce7c5513ec4f528a435f00033c5c50cd61a967da2c814241d0a1ff545544146",
         "size": 612228
       }
     },
@@ -1001,10 +1031,10 @@
       "id": "burgerstudiofm1",
       "name": "Burger Studio FM-1",
       "maker": "Maker Hip (Hippie Maker)",
-      "home": "https://github.com/perawoga2-coder/Fm1sampa/tree/v1.8.2-bs22",
+      "home": "https://github.com/perawoga2-coder/Fm1sampa/tree/v1.8.2-bs24",
       "model": "FM-1",
-      "version": "1.8.2-bs22",
-      "date": "2026-12-03",
+      "version": "1.8.2-bs24",
+      "date": "2026-12-04",
       "beta": false,
       "identity": "FM-1_4627",
       "layout": "015",
@@ -1024,8 +1054,8 @@
       "cheat": "https://perawoga2-coder.github.io/Fm1sampa/makerhip/guide.pdf",
       "stars": 0,
       "download": {
-        "url": "https://github.com/perawoga2-coder/Fm1sampa/releases/download/v1.8.2-bs22/felucca-1.8.2-bs22.fwsc",
-        "sha256": "f4550aa3f2011a00e7956e7cc40d0464bc3366ad0f508be877f82384df817cd8",
+        "url": "https://github.com/perawoga2-coder/Fm1sampa/releases/download/v1.8.2-bs24/felucca-1.8.2-bs24.fwsc",
+        "sha256": "117ee1b69974b6babf5371f855f2cea735112c42e7e773fb931ee5f48c22691b",
         "size": 610286
       }
     },
@@ -1095,10 +1125,10 @@
       "id": "castletunia",
       "name": "Castletunia",
       "maker": "Brian Provost",
-      "home": "https://github.com/provostprovost/castletunia/tree/v1.4.1",
+      "home": "https://github.com/provostprovost/castletunia/tree/v1.4.2",
       "model": "FM-1",
-      "version": "1.4.1",
-      "date": "2026-11-21",
+      "version": "1.4.2",
+      "date": "2026-12-03",
       "beta": false,
       "identity": "FM-1_742014",
       "layout": "015",
@@ -1118,8 +1148,8 @@
       "cheat": "https://provostprovost.github.io/castletunia/",
       "stars": 1,
       "download": {
-        "url": "https://github.com/provostprovost/castletunia/releases/download/v1.4.1/dinghy-1.4.1.fwsc",
-        "sha256": "4d535e83c04dd0a1b135d3e46e14191482dea5157621250249b75833fecbfc5d",
+        "url": "https://github.com/provostprovost/castletunia/releases/download/v1.4.2/dinghy-1.4.2.fwsc",
+        "sha256": "d316cdb4409fc000c4af3dffcd8c211d261d64e07f648de6073c65869a79da96",
         "size": 612227
       }
     },
@@ -1148,7 +1178,7 @@
       "play": "https://ihavenocluewhatimdoing.com/chipbox/play/",
       "video": null,
       "cheat": "https://ihavenocluewhatimdoing.com/chipbox/cheatsheet/",
-      "stars": 11,
+      "stars": 12,
       "download": {
         "url": "https://github.com/pbarilla/chipbox/releases/download/v1.7.0-signatureshowcase/chipbox-1.7.0-signatureshowcase.fwsc",
         "sha256": "9221f8331d0c6e10fa1645579936211337b2f467310002048152e4fc54cc771b",
@@ -2181,7 +2211,7 @@
       "play": null,
       "video": null,
       "cheat": null,
-      "stars": 811,
+      "stars": 814,
       "download": {
         "url": "https://github.com/hugelton/Felucca/releases/download/v1.8.4/felucca-1.8.4.fwsc",
         "sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe",
@@ -2419,7 +2449,7 @@
       "play": "https://joakimeriksson.github.io/fm1-dock/#emulator",
       "video": null,
       "cheat": null,
-      "stars": 70,
+      "stars": 72,
       "download": {
         "url": "https://github.com/joakimeriksson/fm1-dock/releases/download/v1.0.1/fm1-dock-1.0.1.fwsc",
         "sha256": "3c3a6afd47af11de3b654bcb3a4a1bb2ed95159835da036e8f4f7c84c00616d1",
@@ -2513,7 +2543,7 @@
       "play": "https://fm1.quest/sim/",
       "video": null,
       "cheat": null,
-      "stars": 15,
+      "stars": 16,
       "download": {
         "url": "https://github.com/hericdk/fm1-quest/releases/download/quest-43/fm1-quest-43.fwsc",
         "sha256": "08a9d725bdb3f00aef7703e0a00f27a9f3e2e63794d47bfc1f152507a3c0f483",
@@ -2699,7 +2729,7 @@
       "play": "https://ruppert.github.io/fmini-1/emu/",
       "video": null,
       "cheat": null,
-      "stars": 59,
+      "stars": 61,
       "download": {
         "url": "https://github.com/ruppert/fmini-1/releases/download/v2.6.0/fmini-1-fm1-2.6.0.fwsc",
         "sha256": "625f315af1dcc78ee4251c1626a31b967667c4f396f1bcca454c570930979cf4",
@@ -2947,7 +2977,7 @@
       "play": "https://gadlele.github.io/Golana/try/",
       "video": null,
       "cheat": null,
-      "stars": 13,
+      "stars": 14,
       "download": {
         "url": "https://github.com/Gadlele/Golana/releases/download/golana-v1.3/Golana-1.3.fwsc",
         "sha256": "49806d009e140d1e90a1396d0f8caf54870d9d633d3ade2718ec0461b9501745",
@@ -3197,7 +3227,7 @@
       "play": "https://deadactive.github.io/hortator/",
       "video": null,
       "cheat": null,
-      "stars": 69,
+      "stars": 71,
       "download": {
         "url": "https://github.com/DeadActive/hortator/releases/download/drum-v1.0.1/hortator-1.0.1.fwsc",
         "sha256": "ac81af292e035ee0c4b8b7ab3a78b942e4f03deee31ae213a2613c743cd9110f",
@@ -3227,7 +3257,7 @@
       "play": "https://deadactive.github.io/hortator/",
       "video": null,
       "cheat": null,
-      "stars": 69,
+      "stars": 71,
       "download": {
         "url": "https://github.com/DeadActive/hortator/releases/download/drum-v1.0.1/hortator-1.0.1-bluetooth.fwsc",
         "sha256": "3d5fc15367945576cc590dac20269b108658fd592200b9e4c3626f9b7c8aab61",
@@ -3423,7 +3453,7 @@
       "home": "https://github.com/juanjiant-bit/JIANT/tree/main",
       "model": "FM-1",
       "version": "V10.8.78-CLAY",
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "beta": false,
       "identity": "FM-1_909",
       "layout": null,
@@ -3439,7 +3469,7 @@
       "play": "https://play.thefirmwarehub.com/?fw=jiant",
       "video": null,
       "cheat": null,
-      "stars": 289,
+      "stars": 293,
       "link": "https://juanjiant-bit.github.io/JIANT/"
     },
     {
@@ -3464,7 +3494,7 @@
       "tags": [],
       "description": "A M-vance / JT-80x0 variant for the M-VAVE FM-1. Fingered portamento glides between overlapping notes in MONO or UNISON, while detached notes start directly at pitch.",
       "repo": "https://github.com/vincenzzograpelli-cell/fm1-fingered-portamento",
-      "play": "https://vincenzzograpelli-cell.github.io/fm1-fingered-portamento/sim/",
+      "play": "https://vincenzzograpelli-cell.github.io/fm1-fingered-portamento/sim/portamento/",
       "video": null,
       "cheat": "https://vincenzzograpelli-cell.github.io/fm1-fingered-portamento/cheatsheet.html",
       "stars": 0,
@@ -3653,7 +3683,7 @@
       "play": "https://guizmoh.github.io/K-WASUB_Firmware_for_FM1/emulator/index.html",
       "video": null,
       "cheat": "https://guizmoh.github.io/K-WASUB_Firmware_for_FM1/cheatsheet.html",
-      "stars": 7,
+      "stars": 8,
       "download": {
         "url": "https://github.com/Guizmoh/K-WASUB_Firmware_for_FM1/releases/download/v1.2.9b/k-wasub-1.2.9b.fwsc",
         "sha256": "53b7d2e11cc0c5217d43f7b7bde1a491216dff5c032adba7eada1ba84d615c09",
@@ -3805,7 +3835,7 @@
       "play": "https://okumurari2.github.io/maku/",
       "video": null,
       "cheat": null,
-      "stars": 25,
+      "stars": 26,
       "download": {
         "url": "https://github.com/okumurari2/maku/releases/download/maku-v1.0/maku-1.0.fwsc",
         "sha256": "b55d471fd179008511dfea032530750f0692d5be8eab263970f5c3c2162b53ea",
@@ -3880,12 +3910,12 @@
       "id": "matryoshka",
       "name": "Matryoshka",
       "maker": "michael glaviano",
-      "home": "https://github.com/glvno/matryoshka/tree/v1.34.0",
+      "home": "https://github.com/glvno/matryoshka/tree/v1.34.1",
       "model": "FM-1",
-      "version": "1.34.0",
-      "date": "2026-12-03",
+      "version": "1.34.1",
+      "date": "2026-12-04",
       "beta": false,
-      "identity": "FM-1_7013400",
+      "identity": "FM-1_7013401",
       "layout": "015",
       "chip": "new",
       "base": [],
@@ -3899,10 +3929,10 @@
       "play": "https://matryoshka.lol/#emu",
       "video": null,
       "cheat": null,
-      "stars": 14,
+      "stars": 15,
       "download": {
-        "url": "https://github.com/glvno/matryoshka/releases/download/v1.34.0/matryoshka-1.34.0.fwsc",
-        "sha256": "a5171bf0d0c1080277ecfe198b69fde26efb6750980f0ecc1ea721b55de61bb2",
+        "url": "https://github.com/glvno/matryoshka/releases/download/v1.34.1/matryoshka-1.34.1.fwsc",
+        "sha256": "6576fb84e4acdee9583e18c6052f7fb212ffe75742b14c64940f43f35c38c6ba",
         "size": 610603
       }
     },
@@ -3989,7 +4019,7 @@
       "play": null,
       "video": null,
       "cheat": null,
-      "stars": 233,
+      "stars": 234,
       "download": {
         "url": "https://github.com/keremimo/melodee/releases/download/v1.6.1/melodee-1.6.1.fwsc",
         "sha256": "8555dc54670a9e39b352e228cf5fb5ecc877fc2b702f19631f155dd85e58ba66",
@@ -4205,7 +4235,7 @@
       "play": "https://inigohernandez.github.io/mono2k/",
       "video": null,
       "cheat": null,
-      "stars": 38,
+      "stars": 39,
       "download": {
         "url": "https://github.com/InigoHernandez/mono2k/releases/download/v1.13/mono2k-1.13.fwsc",
         "sha256": "d04b5b1d9e00a5173ee92e30c41c10d309a8409feb895713a888e326139bdf4d",
@@ -4386,7 +4416,7 @@
       "play": "https://kidbee85-beep.github.io/mutable-dreams/Mutable-Dreams-2.0.html",
       "video": null,
       "cheat": null,
-      "stars": 43,
+      "stars": 45,
       "download": {
         "url": "https://github.com/kidbee85-beep/mutable-dreams/releases/download/v2.4/Mutable-Dreams-2.4.fwsc",
         "sha256": "0923a0e1bb05f8b0fc6111e4274be38436e37a2a66790a58d12bf60bb7a2e004",
@@ -4549,7 +4579,7 @@
       "play": "https://fartypants.github.io/fm1-nachtfahrt/emu/",
       "video": null,
       "cheat": null,
-      "stars": 30,
+      "stars": 31,
       "download": {
         "url": "https://github.com/FartyPants/fm1-nachtfahrt/releases/download/v1.0.2/nachtfahrt-1.0.2.fwsc",
         "sha256": "0815ac61d3bcc639caefda7a25b7162201c4e3d10baa72ce929ca4930d5b460d",
@@ -4671,7 +4701,7 @@
       "play": null,
       "video": null,
       "cheat": null,
-      "stars": 10,
+      "stars": 11,
       "download": {
         "url": "https://github.com/SPIKE-the-Percussionist/noiz_demons/releases/download/v666/noiz_demons.fwsc",
         "sha256": "c5607f06ff33288c92be1ba24a226d9c7b4ab1643aa82ecc994462ff036cc35a",
@@ -4956,7 +4986,7 @@
       "play": null,
       "video": null,
       "cheat": null,
-      "stars": 44,
+      "stars": 45,
       "download": {
         "url": "https://github.com/dspaudio/orbit/releases/download/v1.0.1B/orbit-ble.fwsc",
         "sha256": "7309faae591d43cc21490c5a465dc4143ac4e3939c4482c8a1214bc16d61e164",
@@ -5177,7 +5207,7 @@
       "play": "https://deamonslinky.github.io/PERF-1/emu/",
       "video": null,
       "cheat": "https://deamonslinky.github.io/PERF-1/manual/PERF-1-quick-manual.pdf",
-      "stars": 17,
+      "stars": 18,
       "download": {
         "url": "https://github.com/deamonSLINKY/PERF-1/releases/download/v1.1.0/perf1-1.1.0.fwsc",
         "sha256": "3e15407ffdbc12b323cb9a81d77672aa57e0622f4f88157c795231e63c38ba47",
@@ -5370,10 +5400,10 @@
       "id": "quantumgammawave",
       "name": "Quantum GammaWave",
       "maker": "Guille Lauría",
-      "home": "https://github.com/Guillel51/Quantum-GammaWave/tree/v2.42.54",
+      "home": "https://github.com/Guillel51/Quantum-GammaWave/tree/v3.1.0",
       "model": "FM-1",
-      "version": "2.42.54",
-      "date": "2026-12-03",
+      "version": "3.1.0",
+      "date": "2026-12-04",
       "beta": false,
       "identity": "FM-1_965",
       "layout": "015",
@@ -5391,8 +5421,8 @@
       "cheat": "https://github.com/Guillel51/Quantum-GammaWave#readme",
       "stars": 8,
       "download": {
-        "url": "https://github.com/Guillel51/Quantum-GammaWave/releases/download/v2.42.54/felucca-v2.42.54.fwsc",
-        "sha256": "168f44283edebe7242552f5eb00483205422b62854e16040a1297b560b4f76bb",
+        "url": "https://github.com/Guillel51/Quantum-GammaWave/releases/download/v3.1.0/felucca-v3.1.0.fwsc",
+        "sha256": "708915daa51f80425b21ba14a2cf8a78d668df8678f84475e68d72f5aa6bab6d",
         "size": 610879
       }
     },
@@ -5451,7 +5481,7 @@
       "play": "https://joshbartlettband-web.github.io/felucca-rainbow/webapp/try/",
       "video": null,
       "cheat": null,
-      "stars": 30,
+      "stars": 32,
       "link": "https://joshbartlettband-web.github.io/felucca-rainbow/"
     },
     {
@@ -5567,7 +5597,7 @@
       "play": "https://de-pattern.github.io/Ravel_FM1/",
       "video": null,
       "cheat": null,
-      "stars": 37,
+      "stars": 38,
       "download": {
         "url": "https://github.com/De-Pattern/Ravel_FM1/releases/download/v1.48.0/Ravel-FM1.fwsc",
         "sha256": "5bde5995649f0d0fd4eade6f88d2c880c99284fcbbcb0bc6360e2502a9fead90",
@@ -6074,7 +6104,7 @@
       "play": "https://illuminus5.github.io/skiff/try/",
       "video": null,
       "cheat": null,
-      "stars": 228,
+      "stars": 230,
       "download": {
         "url": "https://github.com/illuminus5/skiff/releases/download/v2.7.2/skiff-2.7.2.fwsc",
         "sha256": "0702ba6708667e84fd7d28ce474c5315d18beb272490728f0d78f971241c6c6e",
@@ -6104,7 +6134,7 @@
       "play": null,
       "video": null,
       "cheat": null,
-      "stars": 944,
+      "stars": 956,
       "download": {
         "url": "https://github.com/isod89/sloop-fm1/releases/download/v2.8.5/sloop-2.8.5.fwsc",
         "sha256": "b0446effb840740a3aa5c386ce004e79334e4f833d48d82a9eb5edbfde92ae67",
@@ -6324,7 +6354,7 @@
       "play": "https://joakimeriksson.github.io/fm1-emu/?fw=stallion",
       "video": null,
       "cheat": "https://eberonltd.github.io/stallion-fm1/cheat-sheet.html",
-      "stars": 4,
+      "stars": 5,
       "download": {
         "url": "https://github.com/EberonLtd/stallion-fm1/releases/download/v1.1/stallion-1.1.fwsc",
         "sha256": "47cd2625587a2fdadd66b59572593d91858fbcc91000e62ff73439a768408258",
@@ -6504,7 +6534,7 @@
       "play": "https://rastapopolix.github.io/tessera/webapp/sim/",
       "video": null,
       "cheat": "https://rastapopolix.github.io/tessera/cheatsheet/tessera-cheatsheet.pdf",
-      "stars": 41,
+      "stars": 42,
       "download": {
         "url": "https://github.com/Rastapopolix/tessera/releases/download/v3.7.7/tessera-3.7.7.fwsc",
         "sha256": "f23b00d737828d368ff82e4742cf950155b49d99782be021c0247dc131df7a22",
@@ -6547,8 +6577,8 @@
       "maker": "Nuno Zimas",
       "home": "https://github.com/nzimas/tonitor/tree/main",
       "model": "FM-1",
-      "version": "2026.11.10",
-      "date": "2026-11-10",
+      "version": "2026.12.03",
+      "date": "2026-12-03",
       "beta": false,
       "identity": "FM-1_700",
       "layout": null,
@@ -6656,7 +6686,7 @@
       "play": "https://delirioux.github.io/tuna/try/",
       "video": null,
       "cheat": "https://github.com/delirioux/tuna/blob/main/docs/CHEATSHEET.md",
-      "stars": 5,
+      "stars": 6,
       "link": "https://delirioux.github.io/tuna/"
     },
     {
