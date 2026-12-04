@@ -11,7 +11,9 @@ import json
 import os
 import random
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -27,6 +29,7 @@ def load_script(name):
 
 
 sync = load_script("sync")
+verify = load_script("verify")
 
 
 def table_entry(name, address, length, attribute, data_crc=0):
@@ -102,17 +105,34 @@ class CipherTests(unittest.TestCase):
 
 class PackageTests(unittest.TestCase):
     def test_015_package(self):
-        self.assertEqual(L.check_package(make_package("FM-1_900", LAYOUT_015)), ("FM-1_900", "015"))
+        self.assertEqual(L.check_package(make_package("FM-1_900", LAYOUT_015)), ("FM-1_900", "015", []))
 
     def test_016_package(self):
-        self.assertEqual(L.check_package(make_package("FM-1_016", LAYOUT_016)), ("FM-1_016", "016"))
+        self.assertEqual(L.check_package(make_package("FM-1_016", LAYOUT_016)), ("FM-1_016", "016", []))
 
     def test_fm1_open_layout_is_unknown(self):
-        self.assertEqual(L.check_package(make_package("FM-1_8133700", FM1_OPEN)), ("FM-1_8133700", None))
+        self.assertEqual(L.check_package(make_package("FM-1_8133700", FM1_OPEN)), ("FM-1_8133700", None, []))
 
-    def test_moved_vm_passes_carriers_015_test(self):
-        moved = dict(LAYOUT_015, VM=0xE1000)
-        self.assertEqual(L.check_package(make_package("FM-1_003", moved))[1], "015")
+    def test_moved_vm_passes_carriers_015_test_but_is_odd(self):
+        # bubba: VM at 0xE1000. loom and yehnah: 0x97000.
+        for vm in (0xE1000, 0x97000, 0xA6000, 0xCE000):
+            moved = dict(LAYOUT_015, VM=vm)
+            self.assertEqual(L.check_package(make_package("FM-1_003", moved)),
+                             ("FM-1_003", "015", [f"VM at 0x{vm:X}, not 0x93000"]))
+
+    def test_015_without_btif_is_odd(self):
+        regions = {"VM": 0x93000, "USR": 0xEA000}
+        self.assertEqual(L.check_package(make_package("FM-1_900", regions))[1:], ("015", ["no BTIF region"]))
+
+    def test_moved_btif_is_odd(self):
+        regions = dict(LAYOUT_015, BTIF=0xE8000)
+        self.assertEqual(L.check_package(make_package("FM-1_900", regions))[1:],
+                         ("015", ["BTIF at 0xE8000, not 0xE9000"]))
+
+    def test_other_regions_are_not_checked(self):
+        # pigeon has two more regions and passes.
+        regions = dict(LAYOUT_015, KOPOOL2=0x78000, KOPOOL3=0x5F000)
+        self.assertEqual(L.check_package(make_package("FM-1_900", regions))[1:], ("015", []))
 
     def test_wrong_chip_key_fails(self):
         with self.assertRaises(L.CatalogError):
@@ -260,11 +280,113 @@ class ClassifyTests(unittest.TestCase):
     def test_other_device(self):
         self.assertEqual(sync.classify(hub_entry(devices=["m-vave-smk-37-pro"]), set())[0], "skip")
 
+    def test_beta_is_left_out(self):
+        self.assertEqual(sync.classify(hub_entry(beta=True), set())[0], "beta")
+
+    def test_beta_link_is_left_out(self):
+        self.assertEqual(sync.classify(hub_entry(beta=True, linkOnly=True), set())[0], "beta")
+        self.assertEqual(sync.classify(hub_entry(beta=True, lic=None), set())[0], "beta")
+        self.assertEqual(sync.classify(hub_entry(beta=True, release="https://x.github.io/r/", tag=None), set())[0],
+                         "beta")
+
+    def test_not_beta(self):
+        self.assertEqual(sync.classify(hub_entry(beta=False), set())[0], "download")
+
+    def test_exclusion_comes_before_beta(self):
+        self.assertEqual(sync.classify(hub_entry(beta=True), {"x"})[0], "excluded")
+
+
+def write_json(path, data):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f)
+
+
+class SyncTests(unittest.TestCase):
+    """scripts/sync from a saved hub list, with the downloads faked."""
+
+    def full_hub_entry(self, fid, identity, beta, package):
+        return {
+            "id": fid, "name": fid.title(), "author": "M", "source": f"https://github.com/m/{fid}",
+            "version": "1.0", "date": "2026-11-01", "beta": beta, "product": identity, "chip": "new",
+            "base": [], "lic": "GPL-3.0", "devices": ["m-vave-fm-1"],
+            "release": f"https://github.com/m/{fid}/releases/tag/v1", "tag": "v1",
+            "sha256": L.sha256(package), "size": len(package),
+        }
+
+    def run_sync(self, hub_entries, packages):
+        tmp = tempfile.mkdtemp()
+        paths = {n: os.path.join(tmp, n + ".json") for n in ("hub", "exclusions", "pinned")}
+        write_json(paths["hub"], {"license": {"license": "CC-BY-4.0"}, "updated": "test",
+                                  "firmwares": hub_entries})
+        write_json(paths["exclusions"], {"entries": []})
+        write_json(paths["pinned"], {"entries": []})
+        catalog = os.path.join(tmp, "catalog.json")
+
+        def resolve(fw, token):
+            return f"https://github.com/m/{fw['id']}/releases/download/v1/{fw['id']}.fwsc", None
+
+        def get(url, **kw):
+            return packages[url.rsplit("/", 1)[1][:-5]]
+
+        with mock.patch.object(sync, "resolve_asset", resolve), mock.patch.object(L, "http_get", get), \
+                mock.patch("sys.stdout"):
+            rc = sync.main(["--hub-file", paths["hub"], "--catalog", catalog, "--exclusions", paths["exclusions"],
+                            "--pinned", paths["pinned"], "--jobs", "1"])
+        self.assertEqual(rc, 0)
+        return L.load_json(catalog)
+
+    def test_rules(self):
+        packages = {
+            "normal": make_package("FM-1_900", LAYOUT_015),
+            "oddvm": make_package("FM-1_901", dict(LAYOUT_015, VM=0x97000)),
+            "betanormal": make_package("FM-1_902", LAYOUT_015),
+        }
+        hub = [
+            self.full_hub_entry("normal", "FM-1_900", False, packages["normal"]),
+            self.full_hub_entry("oddvm", "FM-1_901", False, packages["oddvm"]),
+            self.full_hub_entry("betanormal", "FM-1_902", True, packages["betanormal"]),
+            dict(self.full_hub_entry("betalink", "FM-1_903", True, b"x"), linkOnly=True),
+        ]
+        catalog = self.run_sync(hub, packages)
+        self.assertEqual([e["id"] for e in catalog["entries"]], ["normal"])
+        kept = catalog["entries"][0]
+        self.assertEqual((kept["layout"], kept["beta"]), ("015", False))
+        self.assertIn("download", kept)
+        self.assertEqual(L.validate(catalog), [])
+
+
+class VerifyTests(unittest.TestCase):
+    def test_beta_entry_is_a_problem(self):
+        tmp = tempfile.mkdtemp()
+        catalog = os.path.join(tmp, "catalog.json")
+        exclusions = os.path.join(tmp, "exclusions.json")
+        pinned = os.path.join(tmp, "pinned.json")
+        c = good_catalog()
+        write_json(exclusions, {"entries": []})
+        write_json(pinned, {"entries": []})
+        args = ["--catalog", catalog, "--exclusions", exclusions, "--pinned", pinned, "--offline"]
+        with mock.patch("sys.stdout"), mock.patch("sys.stderr"):
+            c["entries"][1]["beta"] = True
+            write_json(catalog, c)
+            self.assertEqual(verify.main(args), 1)
+            c["entries"][1]["beta"] = False
+            write_json(catalog, c)
+            self.assertEqual(verify.main(args), 0)
+
 
 class RepoFilesTests(unittest.TestCase):
     def test_exclusions_have_reasons(self):
         ids = L.exclusion_ids(L.load_json(os.path.join(ROOT, "exclusions.json")))
         self.assertEqual(ids, {"clatter", "dx747", "fm1sf2", "visceratape", "arpattack", "fm2000"})
+
+    def test_catalog_has_no_betas(self):
+        c = L.load_json(os.path.join(ROOT, "catalog.json"))
+        self.assertEqual(L.validate(c), [])
+        self.assertEqual([e["id"] for e in c["entries"] if e["beta"]], [])
+
+    def test_pinned_entries_are_not_betas(self):
+        for p in L.load_json(os.path.join(ROOT, "pinned.json"))["entries"]:
+            self.assertIs(p["beta"], False, p["id"])
 
     def test_pinned_entries_are_valid(self):
         c = good_catalog()

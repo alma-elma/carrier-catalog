@@ -13,8 +13,9 @@ catalog.json is adapted from the firmware list of The Firmware Hub:
     Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 
 Changes made by Alma Elma LLC:
-- Only FM-1 entries are kept, and some are left out or listed as a link
-  only. exclusions.json and docs/schema.md give the rules and reasons.
+- Only FM-1 entries are kept, and betas are left out. Some other entries
+  are left out or listed as a link only. exclusions.json and
+  docs/schema.md give the rules and reasons.
 - Each downloadable entry has the direct URL of its maker's GitHub release
   asset, and the flash layout read from the package.
 - Two entries come from M-VAVE (the stock V15 and V16 firmware) and one

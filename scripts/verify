@@ -2,9 +2,10 @@
 # SPDX-License-Identifier: MIT
 """Check catalog.json.
 
-Checks the structure (docs/schema.md), that no excluded id is listed, and
-that the pinned entries match pinned.json. Then downloads every file again
-and checks its size, its sha256, its identity and its flash layout. This
+Checks the structure (docs/schema.md), that no excluded id and no beta is
+listed, and that the pinned entries match pinned.json. Then downloads every
+file again and checks its size, its sha256, its identity and its flash
+layout, and that the layout's regions are at their standard addresses. This
 catches release assets that were replaced or deleted.
 
 Usage: scripts/verify [--catalog PATH] [--previous PATH] [--offline]
@@ -33,14 +34,16 @@ def check_download(e):
     got = L.sha256(data)
     if got != d["sha256"]:
         raise L.CatalogError(f"sha256 {got} != {d['sha256']}")
-    ident, layout = L.check_package(data)
+    ident, layout, odd = L.check_package(data)
     if ident != e["identity"]:
         raise L.CatalogError(f"package identity {ident!r} != {e['identity']!r}")
     if layout != e["layout"]:
         raise L.CatalogError(f"package layout {layout} != {e['layout']}")
+    if odd:
+        raise L.CatalogError(f"unusual layout: {'; '.join(odd)}")
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--catalog", default=os.path.join(ROOT, "catalog.json"))
     ap.add_argument("--exclusions", default=os.path.join(ROOT, "exclusions.json"))
@@ -48,7 +51,7 @@ def main():
     ap.add_argument("--previous", help="the catalog to compare sequence with")
     ap.add_argument("--offline", action="store_true", help="skip the downloads")
     ap.add_argument("--jobs", type=int, default=8)
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
     catalog = L.load_json(args.catalog)
     problems = L.validate(catalog)
@@ -61,6 +64,9 @@ def main():
     by_id = {e["id"]: e for e in entries}
     for x in sorted(L.exclusion_ids(L.load_json(args.exclusions)) & set(by_id)):
         problems.append(f"{x}: listed, but exclusions.json excludes it")
+    for e in entries:
+        if e["beta"]:
+            problems.append(f"{e['id']}: beta is true, but the catalog has no betas")
     for p in L.load_json(args.pinned)["entries"]:
         want = {k: v for k, v in p.items() if k != "why"}
         if by_id.get(p["id"]) != want:
