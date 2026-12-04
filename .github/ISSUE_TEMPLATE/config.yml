@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Add a firmware or a new version
+    url: https://thefirmwarehub.com
+    about: The daily sync copies The Firmware Hub's list. List the firmware there.
+  - name: Report a security problem
+    url: https://github.com/alma-elma/carrier-catalog/security/advisories/new
+    about: Report signing or integrity problems privately.
