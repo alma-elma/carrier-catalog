@@ -1,0 +1,42 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Check the detached Ed25519 signature of catalog.json.
+#
+# Usage: scripts/check-signature PUBLIC_KEY_PEM [CATALOG] [SIGNATURE]
+# Needs OpenSSL 3 or later. Set OPENSSL to use another binary.
+set -eu
+
+if [ "$#" -lt 1 ] || [ "$#" -gt 3 ]; then
+  echo "usage: $0 PUBLIC_KEY_PEM [CATALOG] [SIGNATURE]" >&2
+  exit 2
+fi
+pub=$1
+catalog=${2:-catalog.json}
+sig=${3:-$catalog.sig}
+openssl=${OPENSSL:-openssl}
+
+"$(dirname "$0")/check-openssl"
+for f in "$pub" "$catalog" "$sig"; do
+  if [ ! -s "$f" ]; then
+    echo "error: $f is missing or empty" >&2
+    exit 1
+  fi
+done
+
+# Refuse a key that is not Ed25519, so a wrong key type cannot pass.
+if ! "$openssl" pkey -pubin -in "$pub" -noout -text 2>/dev/null | grep -q '^ED25519 Public-Key'; then
+  echo "error: $pub is not an Ed25519 public key" >&2
+  exit 1
+fi
+size=$(wc -c < "$sig" | tr -d ' ')
+if [ "$size" != 64 ]; then
+  echo "error: $sig is $size bytes, expected 64" >&2
+  exit 1
+fi
+
+if "$openssl" pkeyutl -verify -pubin -inkey "$pub" -rawin -in "$catalog" -sigfile "$sig" >/dev/null; then
+  echo "signature OK: $catalog"
+else
+  echo "error: the signature of $catalog does not match" >&2
+  exit 1
+fi

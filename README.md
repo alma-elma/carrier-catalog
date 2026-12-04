@@ -12,7 +12,6 @@ trademarks of their owners.
 - `catalog.json`: the list that Carrier downloads. Each entry names a
   firmware, its maker and its project page. A downloadable entry also has
   the URL of the maker's release file, its SHA-256 and its size.
-- `catalog.json.sig`: an Ed25519 signature of `catalog.json`.
 - `exclusions.json`: entries that the sync keeps out, with the reason.
 - `pinned.json`: entries that do not come from the hub.
 - `scripts/`: the sync, the verify and the signing scripts.
@@ -29,7 +28,9 @@ Carrier reads the list and its signature from GitHub Pages:
 - https://alma-elma.github.io/carrier-catalog/catalog.json
 - https://alma-elma.github.io/carrier-catalog/catalog.json.sig
 
-A workflow signs and publishes both files from the same commit on `main`.
+`catalog.json.sig` is the Ed25519 signature of `catalog.json`. It is not in
+the repository. A workflow signs `catalog.json` and publishes both files
+from the same commit on `main`.
 
 ## How the list changes
 

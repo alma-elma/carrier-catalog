@@ -1,0 +1,68 @@
+name: sync
+
+# Once a day: read The Firmware Hub's catalog.json and open a pull request
+# if catalog.json changes. The hub allows one read a day, so this workflow
+# has a schedule only, and no manual trigger.
+on:
+  schedule:
+    - cron: "41 4 * * *" # 04:41 UTC
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write # push the sync branch
+      pull-requests: write # open the pull request, close older sync pull requests
+      actions: write # start verify.yml on the sync branch
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Sync with The Firmware Hub
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: scripts/sync --summary "$RUNNER_TEMP/summary.md"
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if git diff --quiet -- catalog.json; then
+            echo "catalog.json did not change"
+            exit 0
+          fi
+          day=$(date -u +%Y-%m-%d)
+          branch="sync/catalog-$day"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add catalog.json
+          git commit -m "chore(catalog): sync with The Firmware Hub ($day)"
+          git push origin "$branch"
+          {
+            echo "Daily sync with The Firmware Hub's catalog.json."
+            echo
+            cat "$RUNNER_TEMP/summary.md"
+            echo
+            echo "scripts/sync downloaded each new or changed file and checked its sha256, size and package."
+            echo "The verify workflow runs on this branch. Check that it passed before you merge."
+          } > "$RUNNER_TEMP/body.md"
+          url=$(gh pr create --base main --head "$branch" \
+            --title "chore(catalog): sync with The Firmware Hub ($day)" \
+            --body-file "$RUNNER_TEMP/body.md")
+          echo "Opened $url"
+          # Older sync pull requests are based on an older main. Close them.
+          gh pr list --state open --limit 100 --json number,headRefName \
+            --jq ".[] | select(.headRefName | startswith(\"sync/catalog-\")) | select(.headRefName != \"$branch\") | .number" |
+            while read -r n; do
+              gh pr close "$n" --delete-branch --comment "Superseded by $url."
+            done
+          gh workflow run verify.yml --ref "$branch"

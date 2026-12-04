@@ -1,0 +1,60 @@
+{
+  "about": "Entries that do not come from The Firmware Hub. scripts/sync adds them to catalog.json as they are, after it checks each download. The why field is a note for maintainers and is not copied.",
+  "entries": [
+    {
+      "id": "mvave-fm1-v15",
+      "name": "M-VAVE FM-1 V15 (stock)",
+      "maker": "M-VAVE",
+      "home": "https://github.com/m-vave/fm1_open",
+      "model": "FM-1",
+      "version": "015",
+      "date": null,
+      "beta": false,
+      "identity": "FM-1_015",
+      "layout": "015",
+      "chip": "any",
+      "base": [],
+      "licence": "Apache-2.0",
+      "download": {
+        "url": "https://raw.githubusercontent.com/m-vave/fm1_open/b178ac43c25f010c60a878056fb5331fe693fd62/sdk/firmware/FM-1_015.fwsc",
+        "sha256": "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a",
+        "size": 699956
+      },
+      "why": "Apache-2.0 per fm1_open THIRD_PARTY.md l.20 and l.39, at a pinned commit. The hub's stock entry has the same sha256 and size. chip any: the package names neither flash chip ID, like the hub's other 'any' entries, and the hub's rescue page says V15 keeps its saves on newer-chip units. date null: no release date found."
+    },
+    {
+      "id": "mvave-fm1-v16",
+      "name": "M-VAVE FM-1 V16 (stock)",
+      "maker": "M-VAVE",
+      "home": "https://www.m-vave.com/download",
+      "model": "FM-1",
+      "version": "016",
+      "date": "2026-10-21",
+      "beta": false,
+      "identity": "FM-1_016",
+      "layout": "016",
+      "chip": null,
+      "base": [],
+      "licence": null,
+      "link": "https://www.m-vave.com/download",
+      "why": "Link only: the file URL has no version in it and changes with each update, and no licence or terms were found. The page says V16 2026_10_21. chip null: not known."
+    },
+    {
+      "id": "baudgirl-fm1va",
+      "name": "Baud Girl FM-1+VA",
+      "maker": "Madeline (Baud Girl)",
+      "home": "https://baudgirl.com/work/FM-1+VA/",
+      "model": "FM-1",
+      "version": "102",
+      "date": null,
+      "beta": false,
+      "identity": "FM-1_102",
+      "layout": null,
+      "chip": null,
+      "base": [],
+      "licence": null,
+      "link": "https://baudgirl.com/work/FM-1+VA/",
+      "why": "Link only: the licence is unclear (the page says GPL-3.0-or-later with no source; the hub says not open source). layout null: nothing is downloaded for a link entry; its VM region is at 0xD9000. chip null: not known."
+    }
+  ]
+}

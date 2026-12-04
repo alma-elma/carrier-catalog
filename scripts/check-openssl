@@ -1,0 +1,14 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Fail unless OPENSSL (default: openssl) is OpenSSL 3 or later.
+# LibreSSL, the default on macOS, has no "pkeyutl -rawin".
+set -eu
+openssl=${OPENSSL:-openssl}
+version=$("$openssl" version)
+case $version in
+  "OpenSSL 0."* | "OpenSSL 1."* | "OpenSSL 2."*) ;;
+  "OpenSSL "[3-9]* | "OpenSSL "[1-9][0-9]*) exit 0 ;;
+esac
+echo "error: OpenSSL 3 or later is needed, found: $version" >&2
+echo "Set OPENSSL to its path, for example OPENSSL=/opt/homebrew/opt/openssl@3/bin/openssl" >&2
+exit 1
